@@ -1,0 +1,1462 @@
+<!doctype html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Rumo ao Estrelato</title>
+<style>
+:root{
+  --bg:#e9efe9; --surface:#ffffff; --surface2:#f2f6f1; --ink:#14231b; --muted:#5c6f63;
+  --line:#d4dfd5; --green:#0b5a3c; --green2:#083f2b; --lime:#7fb800; --gold:#b8860b;
+  --red:#c0392b; --blue:#1d6fb8; --chip:#e4eee2; --shadow:0 2px 10px rgba(10,40,25,.10);
+  --pitch:#1e7a46; --pitch2:#1a6d3e;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0c1712; --surface:#15241c; --surface2:#1a2c22; --ink:#e8f2ea; --muted:#9db4a5;
+    --line:#2a4034; --green:#2e9e6b; --green2:#0e2e20; --lime:#a8d93a; --gold:#e0b84f;
+    --red:#e5735f; --blue:#6db3e8; --chip:#21382b; --shadow:0 2px 12px rgba(0,0,0,.4);
+    --pitch:#17663a; --pitch2:#145a33;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
+h1,h2,h3{margin:0 0 .4rem;line-height:1.15}
+h2{font-size:1.25rem} h3{font-size:1.02rem}
+p{margin:.3rem 0 .7rem;line-height:1.45}
+button,select,input,textarea{font:inherit;color:inherit}
+button{min-height:2.5rem;padding:.5rem .9rem;border:1px solid var(--line);border-radius:.65rem;
+  background:var(--surface);cursor:pointer;font-weight:600}
+button:hover{border-color:var(--green)}
+button:disabled{opacity:.45;cursor:not-allowed}
+button.primary{background:var(--green);border-color:var(--green);color:#fff}
+button.primary:hover{background:var(--green2)}
+button.gold{background:var(--gold);border-color:var(--gold);color:#fff}
+button.danger{color:var(--red);border-color:var(--red)}
+button.small{min-height:2.25rem;padding:.3rem .65rem;font-size:.88rem}
+select,input[type=text],input[type=search],input[type=number],input[type=password],textarea{
+  min-height:2.5rem;padding:.45rem .6rem;border:1px solid var(--line);border-radius:.6rem;background:var(--surface)}
+input[type=range]{min-height:2.5rem;width:100%}
+.m16-humans{table-layout:fixed;width:100%}
+.m16-humans td,.m16-humans th{overflow-wrap:anywhere}
+@media (max-width:640px){
+  .m16-humans th:nth-child(3),.m16-humans td:nth-child(3),
+  .m16-humans th:nth-child(6),.m16-humans td:nth-child(6){display:none}
+}
+label{font-weight:600;font-size:.92rem;display:block;margin:.6rem 0 .25rem}
+.wrap{max-width:1180px;margin:0 auto;padding:0 14px 90px}
+.muted{color:var(--muted)} .small{font-size:.87rem} .tiny{font-size:.78rem}
+.pos{color:var(--green);font-weight:700}.neg{color:var(--red);font-weight:700}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:1rem;padding:1rem;box-shadow:var(--shadow)}
+.grid{display:grid;gap:14px}
+.grid2{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.grid3{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.spread{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.chip{display:inline-block;background:var(--chip);border-radius:999px;padding:.18rem .6rem;font-size:.8rem;font-weight:600}
+.chip.gold{background:var(--gold);color:#fff}.chip.red{background:var(--red);color:#fff}
+.chip.blue{background:var(--blue);color:#fff}.chip.green{background:var(--green);color:#fff}
+/* Header do jogo */
+.topbar{position:sticky;top:0;z-index:40;background:var(--green2);color:#eaf5ec;
+  box-shadow:0 2px 12px rgba(0,0,0,.35)}
+.topbar-in{max-width:1180px;margin:0 auto;padding:.55rem 14px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.crest{width:46px;height:46px;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;vertical-align:middle}
+.crest.sm{width:30px;height:30px}
+.crest svg,.crest img{width:100%;height:100%;display:block;object-fit:contain;filter:drop-shadow(0 1px 2px rgba(0,0,0,.35))}
+.match .crest{margin:0 4px}
+.topbar .clubname{font-size:1.12rem;font-weight:800;line-height:1.1}
+.topbar .sub{font-size:.82rem;opacity:.85}
+.topstats{margin-left:auto;display:flex;gap:14px;align-items:center;flex-wrap:wrap;font-size:.9rem}
+.topstats>div{min-width:0}
+html,body{overflow-x:hidden;max-width:100%}
+.topbar-in>*{min-width:0}
+.topstats{min-width:0}
+.wrap,.card{min-width:0}
+button{max-width:100%}
+.topstats b{display:block;font-size:1rem}
+.topstats span{opacity:.8;font-size:.74rem;text-transform:uppercase;letter-spacing:.04em}
+.advance{background:var(--lime);border-color:var(--lime);color:#12260a;font-size:1rem;padding:.65rem 1.2rem}
+.advance:hover{background:#c4ec62;border-color:#c4ec62}
+nav.tabs{display:flex;gap:6px;flex-wrap:wrap;padding:12px 0 4px}
+nav.tabs button{border-radius:999px;padding:.45rem .95rem}
+nav.tabs button.on{background:var(--green);color:#fff;border-color:var(--green)}
+/* Ecrã inicial */
+.hero{background:linear-gradient(160deg,var(--green2),var(--green) 70%);color:#eef7ef;border-radius:1.2rem;
+  padding:1.6rem 1.4rem;margin-top:16px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-70px;top:50%;transform:translateY(-50%);
+  width:260px;height:260px;border:3px solid rgba(255,255,255,.25);border-radius:50%}
+.hero::before{content:"";position:absolute;right:60px;top:0;bottom:0;width:3px;background:rgba(255,255,255,.18)}
+.hero h1{font-size:clamp(1.7rem,5vw,2.6rem);max-width:620px;position:relative;z-index:1}
+.hero p{max-width:640px;opacity:.93;position:relative;z-index:1}
+.hero .stats{display:flex;gap:18px;flex-wrap:wrap;margin-top:1rem;position:relative;z-index:1}
+.hero .stats b{font-size:1.35rem;display:block}
+.hero .stats span{font-size:.8rem;opacity:.85}
+.teamgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:10px;margin-top:12px}
+.teamcard{display:flex;gap:10px;align-items:center;text-align:left;padding:.65rem .8rem;border-radius:.85rem;width:100%}
+.teamcard:hover{border-color:var(--green);background:var(--surface2)}
+.teamcard .nm{font-weight:700;line-height:1.15}
+.teamcard .rt{margin-left:auto;text-align:right}
+.teamcard .rt b{font-size:1.05rem;color:var(--green)}
+/* Tabelas de classificação */
+.tbl{width:100%;border-collapse:collapse;font-size:.93rem}
+.tbl th{text-align:left;color:var(--muted);font-size:.76rem;text-transform:uppercase;letter-spacing:.04em;padding:.35rem .4rem;border-bottom:2px solid var(--line)}
+.tbl td{padding:.42rem .4rem;border-bottom:1px solid var(--line);vertical-align:middle}
+.tbl td.num,.tbl th.num{text-align:center}
+.tbl tr.me td{background:var(--chip);font-weight:700}
+.tbl tr.zone-up td:first-child{box-shadow:inset 4px 0 0 var(--lime)}
+.tbl tr.zone-down td:first-child{box-shadow:inset 4px 0 0 var(--red)}
+.tbl tr.zone-cup td:first-child{box-shadow:inset 4px 0 0 var(--blue)}
+.tbl tr.zone-blocked td:first-child{box-shadow:inset 4px 0 0 var(--gold)}
+.tbl tr.zone-playoff td:first-child{box-shadow:inset 4px 0 0 #d97706}
+.formdots{display:inline-flex;gap:3px}
+.fd{width:19px;height:19px;border-radius:50%;color:#fff;font-size:.66rem;font-weight:800;
+  display:inline-flex;align-items:center;justify-content:center}
+.fd.W{background:#2e9e6b}.fd.D{background:#8a9a8f}.fd.L{background:#c0392b}
+@media (max-width:640px){ .hide-sm{display:none} .tbl{font-size:.86rem} .topstats{gap:9px} }
+/* Resultados / calendário */
+.match{display:flex;align-items:center;gap:8px;padding:.5rem .2rem;border-bottom:1px solid var(--line)}
+.match:last-child{border-bottom:none}
+.match .t{flex:1;min-width:0}
+.match .t.r{text-align:right}
+.match .sc{font-weight:800;background:var(--surface2);border:1px solid var(--line);border-radius:.5rem;
+  padding:.2rem .55rem;min-width:64px;text-align:center;white-space:nowrap}
+.match.me{background:var(--chip);border-radius:.6rem;padding-left:.5rem;padding-right:.5rem;font-weight:700}
+.match .win{color:var(--green)}
+/* Plantel */
+.pitch{background:repeating-linear-gradient(90deg,var(--pitch) 0 56px,var(--pitch2) 56px 112px);
+  border-radius:1rem;border:2px solid rgba(255,255,255,.35);position:relative;height:380px;overflow:hidden;margin-bottom:14px}
+.pitch::before{content:"";position:absolute;left:0;right:0;top:50%;height:2px;background:rgba(255,255,255,.5)}
+.pitch::after{content:"";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  width:110px;height:110px;border:2px solid rgba(255,255,255,.5);border-radius:50%}
+.dot{position:absolute;transform:translate(-50%,-50%);width:64px;text-align:center;color:#fff;z-index:2}
+.dot .ball{width:34px;height:34px;margin:0 auto;border-radius:50%;background:#fff;color:#123;
+  font-weight:800;display:flex;align-items:center;justify-content:center;border:2px solid var(--gold);font-size:.85rem}
+.dot .dn{font-size:.66rem;font-weight:700;text-shadow:0 1px 3px rgba(0,0,0,.8);line-height:1.1;margin-top:2px;
+  white-space:normal;overflow:visible;overflow-wrap:break-word}
+.plist{display:grid;gap:8px}
+.prow{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:var(--surface);
+  border:1px solid var(--line);border-radius:.85rem;padding:.6rem .8rem}
+.prow.starter{border-color:var(--green);background:var(--surface2)}
+.ppos{font-weight:800;width:44px;text-align:center;border-radius:.5rem;padding:.3rem 0;color:#fff;font-size:.8rem}
+.ppos.GK{background:#b8860b}.ppos.DEF{background:#1d6fb8}.ppos.MID{background:#2e9e6b}.ppos.FWD{background:#c0392b}
+/* correção 80.1: códigos PES 2006 em inglês, chips por setor */
+.poschips{display:inline-flex;gap:3px;align-items:center;flex-wrap:nowrap;vertical-align:middle}
+.poschip{display:inline-flex;align-items:center;justify-content:center;font-weight:800;
+  letter-spacing:.02em;border-radius:.38rem;color:#fff;white-space:nowrap;line-height:1.25}
+.poschip.main{font-size:.74rem;padding:.16rem .42rem;min-width:2.5rem;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
+.poschip.sec{font-size:.62rem;padding:.1rem .32rem;opacity:.92;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.55)}
+.poschip.GK{background:#b8860b}.poschip.DEF{background:#1d6fb8}
+.poschip.MID{background:#2e9e6b}.poschip.FWD{background:#c0392b}
+.poschip.sec.GK{background:rgba(184,134,11,.55)}.poschip.sec.DEF{background:rgba(29,111,184,.55)}
+.poschip.sec.MID{background:rgba(46,158,107,.55)}.poschip.sec.FWD{background:rgba(192,57,43,.55)}
+.poslegend{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;
+  margin:8px 0 2px;font-size:.68rem;color:var(--muted)}
+.poslegend .li{display:inline-flex;gap:4px;align-items:center;white-space:nowrap}
+.poslegend .poschip.main{font-size:.62rem;min-width:2.1rem;padding:.08rem .3rem}
+/* correção 80.2: legenda atrás de ⓘ, escolha pré-jogo, suplentes */
+.p802-inforow{display:flex;justify-content:flex-end;margin:6px 0 2px}
+.p802-info{min-height:2.25rem;min-width:2.25rem;border-radius:99px;
+  padding:.2rem .55rem;font-size:1rem;line-height:1}
+.p802-legend-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;
+  margin:10px 0}
+.p802-legend-grid .li{display:inline-flex;gap:7px;align-items:center}
+@media(max-width:520px){.p802-legend-grid{grid-template-columns:1fr}}
+.p802-adjunto{margin:.45rem 0 0;font-size:.86rem}
+.p802-bench{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+  gap:8px;margin:8px 0}
+.p802-bench button{text-align:left;display:flex;flex-direction:column;gap:2px;
+  align-items:flex-start;min-height:3rem}
+.p802-bench button.sel{outline:2px solid var(--gold);outline-offset:1px}
+.p802-confirm{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+.p802-confirm .primary{flex:1;min-width:180px;font-size:1.05rem;
+  min-height:3.2rem}
+.povr.eff{white-space:nowrap}
+.povr.eff .base{color:var(--muted);font-size:.82em;font-weight:700}
+.povr.eff .arr{color:var(--muted);font-size:.78em;margin:0 .08em}
+.p27-slot .sp.poschip{font-size:.62rem;padding:.08rem .4rem;min-width:2.2rem}
+.p27-slot .ball.eff-sec{border-color:var(--green)}
+.p27-slot .ball.eff-warn{border-color:#e0a100;background:#fff6d8}
+.p27-slot .ball.eff-bad{border-color:#e06c00;background:#ffe9d2;color:#5c2e00}
+.p27-slot .ball.eff-crit{border-color:var(--red);background:#ffd9d2;color:#6b0f06}
+.povr{font-size:1.25rem;font-weight:800;color:var(--green);min-width:38px;text-align:center}
+.attrs{display:flex;gap:8px;flex-wrap:wrap;font-size:.78rem;color:var(--muted)}
+.attrs b{color:var(--ink)}
+.bar{height:8px;background:var(--chip);border-radius:99px;overflow:hidden;min-width:90px;flex:1}
+.bar i{display:block;height:100%;background:var(--lime)}
+.bar i.low{background:var(--red)} .bar i.mid{background:var(--gold)}
+/* Modal */
+.overlay{position:fixed;inset:0;background:rgba(4,18,11,.62);z-index:80;display:flex;
+  align-items:flex-start;justify-content:center;overflow-y:auto;padding:18px 12px calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.modal{background:var(--surface);border-radius:1.1rem;max-width:640px;width:100%;padding:1.3rem;box-shadow:0 12px 40px rgba(0,0,0,.45)}
+.bigscore{display:flex;align-items:center;justify-content:center;gap:14px;text-align:center;margin:.8rem 0}
+.bigscore .bs{font-size:2.6rem;font-weight:900}
+.bigscore .bt{flex:1;font-weight:800;font-size:1.05rem}
+.bigscore .bt.r{text-align:right}.bigscore .bt.l{text-align:left}
+.newsitem{padding:.55rem 0;border-bottom:1px solid var(--line)}
+.newsitem:last-child{border-bottom:none}
+.kv{display:flex;justify-content:space-between;gap:12px;padding:.35rem 0;border-bottom:1px dashed var(--line)}
+.kv:last-child{border-bottom:none}
+.fac .lvl{letter-spacing:2px;color:var(--gold);font-size:1.05rem}
+.offer{border:2px solid var(--line);border-radius:1rem;padding:1rem;text-align:left;width:100%;height:auto}
+.offer:hover{border-color:var(--gold)}
+ul.tight{margin:.3rem 0 .8rem;padding-left:1.15rem;line-height:1.5}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:.82rem;color:var(--muted);margin-top:.5rem}
+.sw{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+footer{color:var(--muted);font-size:.82rem;text-align:center;padding:26px 10px 8px}
+.livehead{background:linear-gradient(160deg,var(--green2),var(--green) 75%);color:#eef7ef;
+  border-radius:1.1rem;padding:1.1rem 1.2rem;margin-bottom:14px}
+.livehead .bigscore .bs{font-size:3.2rem}
+.livehead button{color:var(--ink)}
+.livehead button.advance{color:#12260a}
+.livemin{font-size:1.5rem;font-weight:900;text-align:center}
+.feed{max-height:430px;overflow-y:auto;display:grid;gap:6px}
+.feed .ev{padding:.5rem .7rem;border:1px solid var(--line);border-radius:.7rem;background:var(--surface2);font-size:.93rem}
+.feed .ev.goal{border-color:var(--lime);background:var(--chip);font-weight:700}
+.feed .ev.bad{border-color:var(--red)}
+.feed .ev .mn{font-weight:900;color:var(--green);margin-right:.45rem}
+.statrow{display:grid;grid-template-columns:52px 1fr 52px;gap:8px;align-items:center;margin:.35rem 0;font-size:.9rem}
+.statrow .lab{grid-column:1/-1;text-align:center;color:var(--muted);font-size:.78rem;text-transform:uppercase;letter-spacing:.04em}
+.statbar{height:9px;background:var(--chip);border-radius:99px;overflow:hidden;display:flex}
+.statbar i{display:block;height:100%;background:var(--green)}
+.statbar b{display:block;height:100%;background:var(--gold)}
+.neggrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.neggrid input,.neggrid select{width:100%}
+.windowbanner{border:2px solid var(--gold)}
+.windowbanner.open{border-color:var(--lime)}
+.xirow{display:flex;justify-content:space-between;gap:8px;padding:.32rem 0;border-bottom:1px dashed var(--line);font-size:.9rem}
+.xirow:last-child{border-bottom:none}
+@media (max-width:520px){
+  .pitch{height:330px}.dot{width:54px}
+  .advance{width:100%}
+  .topstats{margin-left:0}
+}
+/* ===== Fase 17: polimento / telemóvel / acessibilidade ===== */
+:root{--gold:#8a6508}
+@media (prefers-color-scheme:dark){:root{--gold:#e0b84f}}
+button:focus-visible,a:focus-visible,select:focus-visible,
+input:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{
+  outline:3px solid var(--blue);outline-offset:2px}
+nav.tabs button{min-height:2.75rem}
+.bottomnav{display:none}
+.essencial{border:2px solid var(--green)}
+.essencial .decisions{display:grid;gap:8px;margin:.5rem 0}
+.essencial .decision{display:flex;gap:10px;align-items:center;
+  justify-content:space-between;background:var(--surface2);
+  border:1px solid var(--line);border-radius:.7rem;padding:.55rem .7rem}
+.essencial .decision b{display:block}
+.shortcuts{display:flex;flex-wrap:wrap;gap:8px;margin-top:.6rem}
+.shortcuts button{flex:1 1 30%;min-height:2.9rem}
+.tutorial{border:2px dashed var(--gold)}
+.tutorial ol{margin:.4rem 0 .4rem 1.2rem;padding:0;line-height:1.55}
+.moresheet{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.45);
+  display:flex;align-items:flex-end;justify-content:center}
+.moresheet-in{background:var(--surface);color:var(--ink);width:100%;
+  max-width:640px;max-height:82vh;overflow:auto;overscroll-behavior:contain;
+  -webkit-overflow-scrolling:touch;scrollbar-width:thin;border-radius:1.1rem 1.1rem 0 0;
+  padding:1rem 1rem calc(1rem + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.moresheet-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));
+  gap:8px;margin-top:.7rem}
+.moresheet-grid button{min-height:3rem;text-align:left}
+.moresheet-grid button.on{background:var(--green);color:#fff;border-color:var(--green)}
+@media (max-width:760px){
+  .bottomnav{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:60;
+    background:var(--surface);border-top:1px solid var(--line);
+    box-shadow:0 -2px 12px rgba(0,0,0,.18);
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+  .bottomnav button{flex:1 1 0;min-width:0;border:0;border-radius:0;background:transparent;
+    min-height:3.4rem;padding:.35rem .05rem;font-size:.74rem;font-weight:700;
+    display:flex;flex-direction:column;align-items:center;gap:2px;
+    overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .bottomnav button .ic{font-size:1.15rem;line-height:1}
+  .bottomnav button.on{color:var(--green);box-shadow:inset 0 3px 0 var(--green)}
+  .bottomnav button .badge{background:var(--red);color:#fff;border-radius:999px;
+    padding:0 .4rem;font-size:.7rem}
+  .wrap{padding-bottom:calc(96px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  nav.tabs{display:none}
+  button.small{min-height:2.75rem;padding:.45rem .8rem}
+  .card{padding:.85rem}
+  .topbar-in{gap:8px}
+  .topstats{gap:10px;font-size:.85rem}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{animation:none!important;transition:none!important}
+}
+html.reduz-movimento{scroll-behavior:auto}
+html.reduz-movimento *{animation:none!important;transition:none!important}
+/* ===== Fase 22: analítica / medicina / afiliados ===== */
+.heat{display:grid;grid-template-columns:repeat(5,1fr);gap:3px;margin-top:8px;
+  background:var(--surface2);border:1px solid var(--line);border-radius:.7rem;padding:6px}
+.heat i{display:block;height:26px;border-radius:4px}
+@media (max-width:520px){.heat i{height:20px}}
+/* ===== Fase 23: balneário / identidade / prazos ===== */
+.ticker-clock{font-variant-numeric:tabular-nums}
+/* ===== Fase 24: motor ao vivo logo no topo (Android) =====
+   No telemóvel, ao entrar no jogo ao vivo: topbar compacta,
+   marcador+relógio+controlos principais numa faixa curta e
+   o campo 2.5D imediatamente a seguir — tudo visível sem
+   arrastar a tela. Relato e painéis ficam abaixo. */
+.livecard{padding:.7rem}
+.livecard h2{font-size:1rem;margin:0}
+.live-tools{margin-top:.55rem}
+.live-tools button{min-height:2.3rem}
+#live2d{width:100%;height:auto;display:block}
+/* ===== Fase 26: 3D estilizado nos golos/melhores momentos =====
+   O WebGL fica por baixo do canvas 2D (HUD/legenda/gráfico TV);
+   o resto do jogo continua 2.5D. Palco com a mesma proporção,
+   para o motor continuar logo no topo no Android. */
+.live-stage{position:relative;border-radius:12px;overflow:hidden;
+  background:#10251a;touch-action:pan-y}
+.live-stage canvas#live2d{width:100%;height:auto;display:block;
+  position:relative;z-index:2}
+#live3d-slot{position:absolute;inset:0;z-index:1;display:none}
+#live3d-slot canvas{width:100%!important;height:100%!important;display:block}
+.live-stage.is3d canvas#live2d{pointer-events:none}
+.live3d-tools select{width:auto;max-width:100%}
+@media (max-width:760px){
+  .live3d-tools{gap:6px}
+  .live3d-tools select{min-height:2.5rem;padding:.35rem .45rem;font-size:.82rem}
+  body.live-view .topbar-in{padding:.35rem 10px;gap:8px;
+    flex-wrap:nowrap}
+  body.live-view .topbar .crest{width:30px;height:30px}
+  body.live-view .topbar .clubname{font-size:.95rem;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+    max-width:52vw}
+  body.live-view .topbar .sub{display:none}
+  body.live-view .topstats{display:none}
+  body.live-view .wrap{padding-left:8px;padding-right:8px}
+  body.live-view .livehead{position:sticky;top:44px;z-index:35;
+    padding:.5rem .7rem;margin:.45rem 0 .5rem;
+    border-radius:.85rem}
+  body.live-view .livehead .live-comp{display:none}
+  body.live-view .livehead .bigscore{margin:.1rem 0;
+    gap:8px}
+  body.live-view .livehead .bigscore .bs{font-size:1.9rem;
+    line-height:1}
+  body.live-view .livehead .bigscore .bt{font-size:.88rem;
+    line-height:1.15}
+  body.live-view .livehead .bigscore .crest{display:none}
+  body.live-view .livemin{display:inline-block;
+    font-size:1rem;margin-left:.5rem;vertical-align:middle}
+  body.live-view .live-controls{margin-top:.35rem!important;
+    gap:6px}
+  body.live-view .live-controls button{min-height:2.6rem;
+    padding:.4rem .7rem}
+  body.live-view .live-controls .advance{width:auto;
+    flex:1 1 auto}
+  body.live-view .livecard{padding:.45rem;
+    border-radius:.85rem}
+  body.live-view .livecard .live-title{display:none}
+  body.live-view #live-player-info{margin:.3rem 0 0;
+    font-size:.78rem}
+  body.live-view .live-tools{gap:6px}
+  body.live-view .live-tools button{min-height:2.5rem;
+    padding:.35rem .55rem;font-size:.8rem}
+}
+/* ===== Fase 27: intuitivo e viral ===== */
+.p27-hero{border:2px solid var(--green);margin-bottom:14px}
+.p27-hero h2{font-size:1.35rem}
+.p27-bigrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:10px}
+.p27-bigrow button{min-height:3.6rem;font-size:1.02rem;border-radius:.9rem}
+.p27-help{font-size:.85rem;color:var(--muted);margin:.35rem 0 0}
+.p27-quick{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+/* fase 37: menu inicial limpo (sem atalhos de clubes) */
+.menu37{display:grid;gap:8px;margin-top:12px}
+.menu37 button{display:flex;align-items:center;gap:12px;text-align:left;
+  width:100%;min-height:3.6rem;padding:.7rem 1rem;border-radius:.9rem;font-size:1.05rem}
+.menu37 button .sub{display:block;font-size:.82rem;font-weight:500;opacity:.85}
+.menu37 button .ic{font-size:1.35rem;flex:0 0 auto}
+.menu37 button .tx{flex:1;min-width:0}
+.menu37 button .chev{opacity:.6;font-weight:800}
+.menu37 button.open{border-color:var(--green);background:var(--surface2)}
+.menu37 button.primary.open{background:var(--green);color:#fff}
+.menu37 button.primary .sub{opacity:.92}
+@media (max-width:640px){
+  .hero{padding:.85rem 1rem;margin-top:10px}
+  .hero h1{font-size:1.28rem;margin:0}
+  .menu37 button{min-height:3.35rem;font-size:1rem}
+}
+.p27-quick button{flex:1 1 30%;min-height:3.2rem}
+.p27-pitch{height:500px}
+.p27-slot{position:absolute;transform:translate(-50%,-50%);width:80px;z-index:3;
+  background:transparent;border:0;padding:2px;min-height:0;color:#fff;
+  display:flex;flex-direction:column;align-items:center;gap:1px;text-align:center}
+.p27-slot .ball{width:40px;height:40px;margin:0 auto;border-radius:50%;background:#fff;color:#123;
+  font-weight:800;display:flex;align-items:center;justify-content:center;
+  border:3px solid var(--gold);font-size:.92rem}
+.p27-slot.sel .ball{border-color:#fff;box-shadow:0 0 0 4px var(--lime)}
+.p27-slot.warn .ball{border-color:var(--red)}
+.p27-slot .sp{font-size:.62rem;font-weight:800;letter-spacing:.03em;
+  background:rgba(0,0,0,.45);border-radius:99px;padding:.05rem .4rem;display:inline-block}
+/* fase 44: nome limpo por baixo da bolinha, sem truncagem — pode
+   partir em duas linhas, nunca corta nem esconde o fim do nome */
+.p27-slot .dn{display:block;max-width:100%;font-size:.74rem;font-weight:800;
+  line-height:1.12;margin-top:2px;padding:.1rem .42rem;border-radius:.6rem;
+  background:rgba(0,0,0,.58);white-space:normal;overflow:visible;
+  overflow-wrap:break-word;text-align:center}
+.p27-slot .dm{display:block;max-width:100%;font-size:.58rem;font-weight:700;
+  line-height:1.15;padding:.06rem .3rem;border-radius:99px;letter-spacing:-.01em;
+  background:rgba(0,0,0,.45);white-space:nowrap;overflow:visible}
+.p27-cands{display:grid;gap:8px;margin-top:10px}
+.p27-cand{display:flex;gap:10px;align-items:center;text-align:left;width:100%;
+  padding:.55rem .7rem;border-radius:.85rem;flex-wrap:wrap}
+.p27-cand.cur{border-color:var(--green);background:var(--surface2)}
+.p27-cand .nm{font-weight:800}
+.p27-notes{display:inline-flex;gap:3px}
+.p27-notes i{font-style:normal;font-size:.68rem;font-weight:800;border-radius:.35rem;
+  padding:.08rem .3rem;background:var(--chip);color:var(--ink)}
+.p27-notes i.hi{background:#2e9e6b;color:#fff}
+.p27-notes i.lo{background:#c0392b;color:#fff}
+.p27-code{font-family:ui-monospace,Menlo,Consolas,monospace;word-break:break-all;
+  background:var(--surface2);border:1px dashed var(--line);border-radius:.6rem;
+  padding:.5rem .6rem;font-size:.82rem}
+.p27-cardimg{width:100%;max-width:360px;border-radius:1rem;border:1px solid var(--line);
+  display:block;margin-top:10px}
+@media (max-width:640px){
+  /* começar em segundos: hero curto, «Começar já» no 1º ecrã */
+  .hero{padding:1rem 1.1rem;margin-top:10px}
+  .hero h1{font-size:1.45rem}
+  .hero p{display:none}
+  .hero .stats{display:none}
+}
+/* ===== Fase 29: relato primeiro, 3D só nas grandes oportunidades =====
+   O jogo decorre com comentários minuto a minuto e 2.5D leve no topo;
+   o 3D entra com fade só num lance grande e sai para o relato. */
+.live-stage .p29-overlay{position:absolute;left:8px;right:8px;bottom:8px;z-index:5;
+  display:none;align-items:center;gap:8px;justify-content:space-between;
+  background:rgba(6,26,18,.88);color:#eef7ef;border-radius:.7rem;
+  padding:.45rem .6rem;font-size:.85rem;font-weight:700}
+.live-stage .p29-overlay.show{display:none!important} /* fase 44: sem faixa sobre a jogada */
+.live-stage.is3d #live3d-slot{animation:p29fade .5s ease}
+@keyframes p29fade{from{opacity:0}to{opacity:1}}
+.p29-overlay button{min-height:2.6rem;white-space:nowrap}
+.p29-latest{border:1px solid var(--line);border-radius:.7rem;
+  background:var(--surface2);padding:.55rem .7rem;margin-top:.55rem;
+  font-size:.95rem;line-height:1.35}
+.p29-latest .mn{font-weight:900;color:var(--green);margin-right:.45rem}
+.p29-momentum{display:flex;align-items:flex-end;gap:2px;height:30px;
+  margin-top:.55rem}
+.p29-momentum i{flex:1;border-radius:2px;min-height:3px}
+.feed .ev.commentary{background:var(--surface);border-style:dashed}
+.feed .ev.latest{outline:2px solid var(--lime)}
+@media (max-width:760px){
+  body.live-view .p29-latest{font-size:.92rem;padding:.5rem .6rem}
+  body.live-view .p29-momentum{height:22px}
+  .live-stage .p29-overlay{font-size:.8rem}
+}
+@media (max-width:520px){
+  .p27-pitch{height:500px}
+  .p27-slot{width:72px}
+  .p27-slot .ball{width:36px;height:36px;font-size:.85rem}
+  .p27-slot .dn{font-size:.66rem;padding:.08rem .3rem}
+  .p27-slot .dm{font-size:.5rem;padding:.05rem .22rem;letter-spacing:-.01em}
+  .p27-bigrow{grid-template-columns:1fr 1fr}
+  .p27-bigrow button:first-child{grid-column:1/-1}
+}
+
+/* ===== Fase 85: dia de jogo — câmara da ação e comentários =====
+   Campo ao comprido, câmara alta centrada no lance e relato em
+   linhas curtas com barra da cor de cada equipa. O menu e os
+   controlos continuam os do jogo; 3D só nos grandes momentos. */
+.live-stage.p85-stage{border-radius:.8rem;background:#14532d;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.16)}
+.p85-feed-card{margin-top:14px}
+.p85-feed-head{display:flex;align-items:center;justify-content:space-between;
+  gap:10px;flex-wrap:wrap}
+.p85-feed-head h2{margin:0}
+.p85-feed-score{display:inline-flex;align-items:center;gap:.45rem;
+  font-weight:900;font-variant-numeric:tabular-nums}
+.p85-feed-score i{width:.72rem;height:.72rem;border-radius:.2rem;
+  display:inline-block;border:1px solid rgba(0,0,0,.25)}
+.feed.p85-feed{max-height:470px;gap:5px;overscroll-behavior:contain}
+.feed .ev.p85-ev{position:relative;display:grid;
+  grid-template-columns:3.1rem minmax(0,1fr);gap:.55rem;
+  padding:.48rem .6rem .48rem .95rem;border-style:solid;
+  line-height:1.32;overflow-wrap:anywhere}
+.feed .ev.p85-ev::before{content:"";position:absolute;left:0;top:0;
+  bottom:0;width:.42rem;border-radius:.7rem 0 0 .7rem;
+  background:var(--p85bar,#8a948d)}
+.feed .ev.p85-ev .mn{margin:0;text-align:right;font-variant-numeric:tabular-nums;
+  color:var(--ink);opacity:.82}
+.feed .ev.p85-ev .p85-txt{min-width:0}
+.feed .ev.p85-ev.latest{outline:2px solid var(--lime);outline-offset:0}
+.feed .ev.p85-ev.goal{font-weight:800}
+.feed .ev.p85-ev.p85-big{font-size:.98rem}
+.p29-latest.p85-latest{position:relative;display:grid;
+  grid-template-columns:3.1rem minmax(0,1fr);gap:.55rem;
+  padding-left:.95rem;line-height:1.32;overflow-wrap:anywhere}
+.p29-latest.p85-latest::before{content:"";position:absolute;left:0;
+  top:0;bottom:0;width:.42rem;border-radius:.7rem 0 0 .7rem;
+  background:var(--p85bar,#8a948d)}
+.p29-latest.p85-latest .mn{margin:0;text-align:right;color:var(--ink);
+  font-variant-numeric:tabular-nums}
+.p85-feed-more{margin-top:.6rem}
+@media (max-width:760px){
+  .feed.p85-feed{max-height:430px}
+  .feed .ev.p85-ev{grid-template-columns:2.65rem minmax(0,1fr);
+    gap:.45rem;padding:.46rem .52rem .46rem .85rem;font-size:.92rem}
+  .p29-latest.p85-latest{grid-template-columns:2.65rem minmax(0,1fr);
+    gap:.45rem;padding-left:.85rem}
+  body.live-view .livecard{padding:.38rem}
+  body.live-view .live-stage.p85-stage{border-radius:.65rem}
+}
+
+/* fase 30: desenvolvimento + VAR */
+.p30-plan-controls{display:flex;gap:8px;flex-wrap:wrap;align-items:end}
+.p30-plan-controls label{display:flex;flex-direction:column;gap:2px;
+  font-size:.72rem;color:var(--muted);font-weight:600}
+.p30-plan-controls select{max-width:180px}
+.p30-arrows{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0}
+.p30-var-log{margin-top:6px}
+@media(max-width:640px){.p30-plan-controls{width:100%}
+  .p30-plan-controls label{flex:1 1 42%}
+  .p30-plan-controls select{max-width:none;width:100%}}
+/* fase 31: calendário realista + mercado com memória */
+@media(max-width:640px){.chip{min-height:0}}
+/* fase 32: editor de bolas paradas + som */
+.p32-pitch{position:relative;height:340px;margin-top:12px;border-radius:12px;
+  background:repeating-linear-gradient(90deg,var(--pitch) 0 56px,var(--pitch2) 56px 112px);
+  border:2px solid rgba(255,255,255,.55);overflow:hidden;touch-action:manipulation;cursor:crosshair}
+.p32-lines{position:absolute;inset:0;width:100%;height:100%}
+.p32-lines rect,.p32-lines circle,.p32-lines ellipse{fill:none;stroke:rgba(255,255,255,.75);stroke-width:.7}
+.p32-lines .p32-spot{fill:rgba(255,255,255,.85);stroke:none}
+.p32-lines .p32-goal{stroke:#fff;stroke-width:2.4}
+.p32-arrow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.p32-arrow line{stroke:rgba(255,255,255,.65);stroke-width:.55;stroke-dasharray:1.6 1.2}
+.p32-ghost{position:absolute;width:12px;height:12px;border:2px solid rgba(255,255,255,.8);
+  border-radius:50%;transform:translate(-50%,-50%);pointer-events:none}
+.p32-token{position:absolute;width:38px;height:38px;min-height:38px;padding:0;border-radius:50%;
+  transform:translate(-50%,-50%);background:var(--gold);border:2px solid #fff;color:#fff;
+  font-size:.72rem;font-weight:800;box-shadow:0 2px 6px rgba(0,0,0,.4);z-index:2}
+.p32-token.gk{background:var(--blue)}
+.p32-token.sel{background:var(--red);outline:3px solid #fff;z-index:3}
+.p32-zone{position:absolute;transform:translate(-50%,-50%);color:#fff;font-size:1.5rem;
+  text-shadow:0 1px 4px rgba(0,0,0,.6);pointer-events:none}
+.p32-pitchlabel{position:absolute;left:10px;bottom:8px;color:rgba(255,255,255,.9);
+  font-size:.78rem;font-weight:700;text-shadow:0 1px 3px rgba(0,0,0,.6);pointer-events:none}
+@media(max-width:640px){.p32-pitch{height:300px}.p32-token{width:34px;height:34px;min-height:34px}}
+
+/* ===== Fase 46: polimento Android — sem overflow nem cortes =====
+   Tabelas compactas e a partir texto em vez de scroll lateral,
+   nomes longos partem em vez de empurrar o ecrã, controlos com
+   min-width:0 para caberem sempre na largura do telemóvel. */
+img,canvas,svg,video{max-width:100%}
+input,select,textarea{min-width:0;max-width:100%}
+button{overflow-wrap:break-word}
+.spread>*,.row>*{min-width:0}
+.kv{flex-wrap:wrap}
+.kv b{text-align:right;overflow-wrap:anywhere;min-width:0}
+.match .t{overflow-wrap:anywhere}
+.tbl td,.tbl th{overflow-wrap:anywhere}
+.hero h1,.hero p{overflow-wrap:break-word}
+.prow .attrs{flex:1 1 160px;min-width:0}
+body .p44s-side{min-width:0}
+body .p44s-row{gap:8px}
+.modal{overflow-wrap:break-word}
+.bigscore .bt{overflow-wrap:anywhere;min-width:0}
+@media (max-width:640px){
+  .wrap{padding-left:10px;padding-right:10px}
+  .card{padding:.8rem}
+  /* tabelas: caber no ecrã em vez de arrastar para o lado */
+  .card div[style*="overflow-x:auto"]{overflow-x:visible!important}
+  .tbl{font-size:.8rem}
+  .tbl td,.tbl th{padding:.32rem .2rem}
+  .fd{width:16px;height:16px;font-size:.6rem}
+  .formdots{gap:2px}
+  /* clubes em 2 colunas legíveis */
+  .teamgrid{grid-template-columns:1fr 1fr;gap:8px}
+  .teamcard{padding:.5rem .55rem;gap:6px}
+  .teamcard .crest{width:30px;height:30px}
+  .teamcard .nm{font-size:.88rem;overflow-wrap:anywhere}
+  .teamcard .rt b{font-size:.95rem}
+  .grid2,.grid3{grid-template-columns:1fr}
+  .neggrid{grid-template-columns:1fr 1fr}
+  .match{gap:6px}
+  .match .sc{min-width:52px;padding:.18rem .35rem}
+  .modal{padding:1rem .85rem}
+  .bigscore{gap:8px}
+  .bigscore .bs{font-size:2.1rem}
+  .livehead .bigscore .bs{font-size:2.4rem}
+  .kv{gap:6px}
+  .chip{white-space:normal;text-align:center}
+  .shortcuts button{flex:1 1 42%}
+  .p27-quick button{flex:1 1 42%}
+  .moresheet-grid{grid-template-columns:1fr 1fr}
+  textarea{width:100%}
+}
+@media (max-width:380px){
+  .teamgrid{grid-template-columns:1fr}
+  .neggrid{grid-template-columns:1fr}
+  .topstats{font-size:.8rem;gap:8px}
+  .hero h1{font-size:1.3rem}
+}
+
+/* ===== Fase 51: acessibilidade / rapidez / lista do onze ===== */
+html.alto-contraste{
+  --bg:#ffffff;--surface:#ffffff;--surface2:#eef3ee;
+  --ink:#000000;--muted:#24352a;--line:#5a6f60;
+  --green:#06402a;--green2:#042e1e;--lime:#4d7300;
+  --gold:#6b4e00;--red:#9c1c0e;--blue:#0b4f8a;
+  --chip:#dde8dd;--shadow:none}
+@media (prefers-color-scheme:dark){
+  html.alto-contraste{
+    --bg:#000000;--surface:#0a120d;--surface2:#122019;
+    --ink:#ffffff;--muted:#d7e6da;--line:#8fae97;
+    --green:#3ecf8e;--green2:#0e2e20;--lime:#c6f04d;
+    --gold:#ffd34d;--red:#ff8a75;--blue:#8ecbff;
+    --chip:#1d3325;--shadow:none}}
+@media (prefers-contrast:more){
+  :root{--muted:#24352a;--line:#5a6f60}
+  button{border-width:2px}}
+html.alto-contraste button{border-width:2px}
+html.alto-contraste .chip{border:1px solid var(--line)}
+html.alto-contraste .muted{color:var(--muted)}
+html.alto-contraste button:focus-visible,
+html.alto-contraste a:focus-visible,
+html.alto-contraste select:focus-visible,
+html.alto-contraste input:focus-visible{
+  outline:4px solid var(--blue);outline-offset:2px}
+html.toque-grande button{min-height:3.25rem;
+  padding:.65rem 1.05rem}
+html.toque-grande button.small{min-height:3rem;
+  padding:.55rem .95rem;font-size:.95rem}
+html.toque-grande select,html.toque-grande input[type=text],
+html.toque-grande input[type=search],
+html.toque-grande input[type=number],
+html.toque-grande textarea{min-height:3.25rem}
+html.toque-grande .bottomnav button{min-height:4.1rem;
+  font-size:.86rem}
+html.toque-grande .shortcuts button,
+html.toque-grande .p51-shortcuts button{min-height:3.5rem}
+html.toque-grande .p27-cand{min-height:3.6rem}
+html.toque-grande .moresheet-grid button{min-height:3.6rem}
+.p51-shortcuts{display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+  gap:8px;margin-top:10px}
+.p51-shortcuts button{min-height:3rem;text-align:left}
+.p51-toast-fixed{position:fixed!important;left:12px;right:12px;
+  bottom:calc(76px + max(env(safe-area-inset-bottom,0px),
+  var(--bottom-padding,0px)));z-index:96;margin:0!important;
+  pointer-events:none;box-shadow:0 8px 28px rgba(0,0,0,.35)}
+.p51-backdrop{position:fixed;inset:0;z-index:95;
+  background:rgba(0,0,0,.52);display:flex;
+  align-items:flex-end;justify-content:center;
+  touch-action:none}
+.p51-sheet{background:var(--surface);color:var(--ink);
+  width:100%;max-width:680px;max-height:82dvh;
+  overflow-y:auto;overscroll-behavior:contain;
+  border-radius:1.15rem 1.15rem 0 0;
+  padding:.55rem 1rem calc(1rem +
+    max(env(safe-area-inset-bottom,0px),
+      var(--bottom-padding,0px)));
+  box-shadow:0 -8px 32px rgba(0,0,0,.35);
+  touch-action:pan-y}
+.p51-sheet .p51-handle{width:44px;height:5px;
+  border-radius:99px;background:var(--line);
+  margin:.15rem auto .6rem}
+.p51-sheet h3{margin-top:.2rem}
+.p51-sheet .p27-cands{display:grid;gap:8px}
+@media (min-width:761px){
+  .p51-backdrop{align-items:center;padding:18px}
+  .p51-sheet{border-radius:1.15rem;max-height:86dvh}}
+@media (forced-colors:active){
+  button,.chip,.card{border:1px solid ButtonText}
+  .p51-sheet{border-top:2px solid ButtonText}}
+
+/* ===== Fase 52: intuitivo em todo o jogo + motor legível =====
+   Secções secundárias deixam de estar empilhadas: botões
+   próprios abrem o painel sobreposto (folha), sem a página
+   rolar. No jogo ao vivo, faixa de estatísticas logo sob o
+   marcador e leitura de momentum. */
+.p52-nav{margin-bottom:14px}
+.p52-navgrid{display:grid;gap:8px;margin-top:10px;
+  grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.p52-navbtn{display:flex;align-items:center;gap:10px;
+  text-align:left;min-height:3.4rem;padding:.6rem .8rem;
+  border-radius:.85rem;width:100%}
+.p52-navbtn .tx{flex:1;min-width:0}
+.p52-navbtn .tx b{display:block;line-height:1.2;
+  overflow-wrap:anywhere}
+.p52-navbtn .sub{display:block;font-size:.8rem;
+  font-weight:500;color:var(--muted);line-height:1.3;
+  overflow-wrap:anywhere;margin-top:2px}
+.p52-navbtn .chev{opacity:.55;font-weight:800;flex:0 0 auto}
+.p52-navbtn .badge{background:var(--red);color:#fff;
+  border-radius:999px;padding:0 .45rem;font-size:.72rem;
+  font-weight:800;flex:0 0 auto}
+html.toque-grande .p52-navbtn{min-height:4rem}
+.p52-backdrop{position:fixed;inset:0;z-index:94;
+  background:rgba(0,0,0,.52);display:flex;
+  align-items:flex-end;justify-content:center;
+  touch-action:none}
+.p52-sheet{background:var(--surface);color:var(--ink);
+  width:100%;max-width:720px;max-height:84dvh;
+  overflow-y:auto;overscroll-behavior:contain;
+  border-radius:1.15rem 1.15rem 0 0;
+  padding:.55rem 1rem calc(1rem +
+    max(env(safe-area-inset-bottom,0px),
+      var(--bottom-padding,0px)));
+  box-shadow:0 -8px 32px rgba(0,0,0,.35);
+  touch-action:pan-y;overflow-wrap:break-word}
+.p52-sheet .p51-handle{width:44px;height:5px;
+  border-radius:99px;background:var(--line);
+  margin:.15rem auto .6rem}
+.p52-sheet .card{box-shadow:none}
+@media (min-width:761px){
+  .p52-backdrop{align-items:center;padding:18px}
+  .p52-sheet{border-radius:1.15rem;max-height:88dvh}}
+@media (max-width:640px){
+  .p52-navgrid{grid-template-columns:1fr 1fr}
+  .p52-navbtn{min-height:3.6rem;padding:.55rem .65rem}
+  .p52-navbtn .sub{font-size:.74rem}}
+@media (max-width:380px){
+  .p52-navgrid{grid-template-columns:1fr}}
+/* faixa de estatísticas sob o marcador (fica com o marcador
+   fixo no telemóvel) */
+.livehead button.primary{color:#fff}.p52-strip{margin-top:8px;padding-top:7px;
+  border-top:1px solid rgba(255,255,255,.35);
+  font-size:.82rem;line-height:1.45;text-align:center;
+  font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.p52-strip b{font-weight:800}
+.p52-strip .sep{opacity:.55;padding:0 .15rem}
+body.live-view .p52-strip{font-size:.78rem;margin-top:6px;
+  padding-top:5px}
+.p52-momentum-read{font-size:.82rem;margin:.35rem 0 0;
+  overflow-wrap:anywhere}
+.p52-why{margin-top:12px;background:var(--surface2);
+  border:1px solid var(--line);border-radius:.85rem;
+  padding:.7rem .85rem}
+.p52-why h3{margin:0 0 .35rem}
+.p52-why ul{margin:.2rem 0 .2rem 1.1rem;padding:0;
+  line-height:1.5}
+.p52-effect{margin-top:12px;background:var(--surface2);
+  border:1px solid var(--line);border-radius:.85rem;
+  padding:.7rem .85rem;line-height:1.5}
+.p52-effect h3{margin:0 0 .35rem}
+.p52-effect .delta{font-variant-numeric:tabular-nums;
+  font-weight:700}
+@media (forced-colors:active){
+  .p52-sheet{border-top:2px solid ButtonText}
+  .p52-strip{border-top:1px solid ButtonText}}
+/* ===== Fase 53: observação/comparação + fecho ao vivo ===== */
+.p53-backdrop{position:fixed;inset:0;z-index:96;
+  background:rgba(0,0,0,.55);display:flex;
+  align-items:flex-end;justify-content:center;
+  touch-action:none}
+@media (min-width:761px){
+  .p53-backdrop{align-items:center;padding:18px}}
+.p53-obs{margin-bottom:14px}
+.p53-obs .row{flex-wrap:wrap;gap:.45rem}
+.p53-badge{background:var(--red);color:#fff;border-radius:999px;
+  padding:0 .45rem;font-size:.72rem;font-weight:800}
+.p53-clock{margin-bottom:14px;border-color:var(--gold)}
+.p53-clocktime{font-size:2rem;font-weight:900;line-height:1;
+  font-variant-numeric:tabular-nums}
+.p53-clockbar{height:10px;border-radius:99px;background:var(--chip);
+  overflow:hidden;margin:.5rem 0}
+.p53-clockbar i{display:block;height:100%;background:var(--gold)}
+.p53-report h3{margin:.8rem 0 .3rem}
+.p53-report ul{margin:.2rem 0 .2rem 1.1rem;padding:0;line-height:1.5}
+.p53-score{display:inline-flex;align-items:center;gap:.4rem;
+  font-weight:800}
+.p53-compare{display:grid;gap:0;font-size:.84rem;
+  border:1px solid var(--line);border-radius:.8rem;overflow:hidden}
+.p53-compare>div{padding:.42rem .5rem;border-bottom:1px solid var(--line);
+  min-width:0;overflow-wrap:anywhere}
+.p53-compare .lab{color:var(--muted);font-weight:700;
+  background:var(--surface2)}
+.p53-compare .head{font-weight:800;background:var(--surface2)}
+.p53-compare .best{background:var(--chip);font-weight:800}
+.p53-item{border:1px solid var(--line);border-radius:.85rem;
+  padding:.65rem .75rem;margin-bottom:.6rem;background:var(--surface)}
+.p53-item .row{flex-wrap:wrap;gap:.4rem;margin-top:.45rem}
+.p53-neg{margin-top:12px;background:var(--surface2);
+  border:1px solid var(--line);border-radius:.85rem;
+  padding:.7rem .85rem;line-height:1.5}
+.p53-neg .neggrid{margin-top:.5rem}
+.p53-actions{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.45rem}
+@media (max-width:640px){
+  .p53-clocktime{font-size:1.7rem}
+  .p53-compare{font-size:.78rem}
+  .p53-compare>div{padding:.36rem .38rem}}
+.p54-actions{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.45rem}
+.p54-item{border:1px solid var(--line);border-radius:.85rem;
+  padding:.65rem .75rem;margin-bottom:.6rem;background:var(--surface)}
+.p54-item .row{flex-wrap:wrap;gap:.4rem;margin-top:.45rem}
+.p54-stage{display:inline-block;padding:.08rem .5rem;border-radius:99px;
+  background:var(--chip);font-size:.72rem;font-weight:800}
+.p54-path{display:flex;align-items:center;gap:.35rem;flex-wrap:wrap;
+  margin:.5rem 0;font-size:.8rem}
+.p54-path .step{padding:.2rem .55rem;border-radius:99px;
+  border:1px solid var(--line);color:var(--muted);font-weight:700}
+.p54-path .step.on{background:var(--chip);color:inherit;
+  border-color:var(--gold)}
+.p54-obj{margin:.55rem 0}
+.p54-obj .bar{height:.55rem;border-radius:99px;background:var(--surface2);
+  overflow:hidden;margin-top:.25rem}
+.p54-obj .bar i{display:block;height:100%;background:var(--lime)}
+.p54-obj.risk .bar i{background:var(--gold)}
+.p54-obj.bad .bar i{background:var(--red)}
+.p54-trust{height:.8rem;border-radius:99px;background:var(--surface2);
+  overflow:hidden}
+.p54-trust i{display:block;height:100%;background:var(--lime)}
+.p54-amb{display:grid;gap:.6rem}
+@media (max-width:640px){.p54-item{padding:.55rem .6rem}}
+/* ===== Correção 60: menus limpos — informação atrás do ⓘ =====
+   Botão pequeno e sempre igual no canto do título do cartão;
+   abre folha sobreposta com a explicação e fecha voltando ao
+   mesmo sítio, sem a página rolar. */
+.p60-hrow{display:flex;align-items:flex-start;gap:.5rem}
+.p60-hrow>h1,.p60-hrow>h2,.p60-hrow>h3{flex:1;min-width:0}
+button.p60-info{flex:0 0 auto;width:2.15rem;height:2.15rem;
+  min-height:2.15rem;padding:0;border-radius:99px;font-size:1rem;
+  font-weight:800;line-height:1;color:var(--muted);
+  background:var(--surface2)}
+button.p60-info:hover,button.p60-info:focus-visible{
+  color:var(--green);border-color:var(--green)}
+html.toque-grande button.p60-info{width:2.8rem;height:2.8rem;
+  min-height:2.8rem}
+.p60-backdrop{position:fixed;inset:0;z-index:97;
+  background:rgba(0,0,0,.52);display:flex;
+  align-items:flex-end;justify-content:center;touch-action:none}
+.p60-sheet{background:var(--surface);color:var(--ink);
+  width:100%;max-width:680px;max-height:82dvh;overflow-y:auto;
+  overscroll-behavior:contain;border-radius:1.15rem 1.15rem 0 0;
+  padding:.55rem 1rem calc(1rem +
+    max(env(safe-area-inset-bottom,0px),
+      var(--bottom-padding,0px)));
+  box-shadow:0 -8px 32px rgba(0,0,0,.35);touch-action:pan-y;
+  overflow-wrap:break-word}
+.p60-sheet .p51-handle{width:44px;height:5px;border-radius:99px;
+  background:var(--line);margin:.15rem auto .6rem}
+.p60-sheet h3{margin:.2rem 0 .4rem}
+.p60-body{line-height:1.55}
+.p60-body p{margin:.5rem 0}
+.p60-body ul,.p60-body ol{margin:.4rem 0 .4rem 1.15rem;padding:0;
+  line-height:1.55}
+body.p60-open{overflow:hidden}
+@media (min-width:761px){
+  .p60-backdrop{align-items:center;padding:18px}
+  .p60-sheet{border-radius:1.15rem;max-height:86dvh}}
+@media (forced-colors:active){
+  .p60-sheet{border-top:2px solid ButtonText}
+  button.p60-info{border:1px solid ButtonText}}
+/* ===== Correção 61: equipas tocáveis + página do clube ===== */
+button.p61-club{display:inline;min-height:0;padding:.32rem .18rem;
+  margin:-.32rem -.18rem;border:0;border-radius:.35rem;
+  background:none;color:inherit;font:inherit;font-weight:inherit;
+  text-align:inherit;cursor:pointer;
+  text-decoration:underline dotted var(--green) 1.5px;
+  text-underline-offset:3px}
+button.p61-club:hover,button.p61-club:focus-visible{
+  color:var(--green);text-decoration-style:solid}
+button.p61-crestbtn{display:inline-flex;align-items:center;
+  min-height:0;padding:2px;margin:-2px;border:0;border-radius:10px;
+  background:none;cursor:pointer;vertical-align:middle}
+button.p61-crestbtn:hover,button.p61-crestbtn:focus-visible{
+  outline:2px solid var(--green);outline-offset:1px}
+.p61-backdrop{position:fixed;inset:0;z-index:120;
+  background:rgba(0,0,0,.52);display:flex;
+  align-items:flex-end;justify-content:center;touch-action:none}
+.p61-sheet{background:var(--surface);color:var(--ink);
+  width:100%;max-width:760px;max-height:92dvh;overflow-y:auto;
+  overscroll-behavior:contain;border-radius:1.15rem 1.15rem 0 0;
+  padding:.7rem 1rem calc(1rem +
+    max(env(safe-area-inset-bottom,0px),
+      var(--bottom-padding,0px)));
+  box-shadow:0 -8px 32px rgba(0,0,0,.35);touch-action:pan-y;
+  overflow-wrap:break-word}
+body.p61-open{overflow:hidden}
+.p61-player-wrap .modalback{z-index:130}
+.p61-head{display:flex;gap:12px;align-items:center}
+.p61-head .crest{width:58px;height:58px}
+.p61-info-box{background:var(--surface2);border:1px solid var(--line);
+  border-radius:.8rem;padding:.6rem .8rem;margin-top:10px;
+  line-height:1.5}
+.p61-info-box p{margin:.35rem 0}
+.p61-keys{display:grid;grid-template-columns:repeat(2,1fr);
+  gap:8px;margin:12px 0 4px}
+.p61-key{background:var(--surface2);border:1px solid var(--line);
+  border-radius:.7rem;padding:.5rem .65rem;min-width:0}
+.p61-key>span{display:block;font-size:.72rem;font-weight:700;
+  text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.p61-key>b{overflow-wrap:anywhere}
+.p61-kits{display:flex;gap:14px;align-items:flex-start;
+  margin-top:6px}
+.p61-kits figure{flex:0 1 110px!important}
+.p61-kits svg{max-width:84px!important}
+.p61-tabs{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0 4px}
+button.p61-prow{display:flex;gap:10px;align-items:center;
+  width:100%;text-align:left;padding:.55rem .65rem;
+  margin:.35rem 0;border-radius:.8rem;font-weight:400}
+button.p61-prow:hover{border-color:var(--green);
+  background:var(--surface2)}
+.p61-prow .main{flex:1;min-width:0}
+.p61-prow .nm{font-weight:700;overflow-wrap:anywhere}
+.p61-prow .sub{font-size:.8rem;color:var(--muted);
+  overflow-wrap:anywhere}
+.p61-ovr{text-align:center;min-width:48px;flex:0 0 auto}
+.p61-ovr b{display:block;font-size:1.15rem;color:var(--green);
+  line-height:1.05}
+.p61-form{display:flex;flex-direction:column;align-items:center;
+  gap:2px;min-width:38px;flex:0 0 auto}
+@media (min-width:761px){
+  .p61-backdrop{align-items:center;padding:18px}
+  .p61-sheet{border-radius:1.15rem;max-height:88dvh}
+  .p61-keys{grid-template-columns:repeat(3,1fr)}}
+@media (forced-colors:active){
+  .p61-sheet{border-top:2px solid ButtonText}
+  button.p61-club{text-decoration:underline}}
+
+/* ===== Fase 70: rapidez e polimento no Android =====
+   Toque sem espera de duplo-toque; secções das Regras fora do
+   ecrã não pagam layout/pintura até chegarem perto (o conteúdo
+   continua no documento: pesquisa na página e leitores de ecrã
+   veem tudo); modal sem arrastar a página atrás. */
+button,a,input,select,textarea,label{touch-action:manipulation}
+.p70-cv{content-visibility:auto;contain-intrinsic-size:auto 720px}
+.overlay{overscroll-behavior:contain}
+
+/* ===== Observação/fecho aprofundados: caixas de preço,
+   custo, urgência, agenda e pânico (reutiliza cartões) ===== */
+.p73-box{margin-top:12px;background:var(--surface2);
+  border:1px solid var(--line);border-radius:.85rem;
+  padding:.7rem .85rem;line-height:1.5}
+.p73-box h3{margin:0 0 .45rem}
+.p73-chips{display:flex;flex-wrap:wrap;gap:.4rem;
+  margin:.3rem 0 .5rem}
+.p73-box .neggrid{margin-top:.5rem}
+@media (max-width:640px){.p73-box{padding:.6rem .65rem}}
+.p74-row{flex-wrap:wrap}.p74-row>*{min-width:0;overflow-wrap:anywhere}.p74-row button{max-width:100%}
+
+/* ===== Fase 79: auditoria móvel completa (Android) =====
+   Correções do caminho que Tiago joga: cabeçalho compacto,
+   diálogo de patrocinador legível, campo do onze inteiro no
+   ecrã, candidatos compactos, calendário sem transbordo,
+   confirmar da Tática sempre visível, toast fixo, alvos de
+   toque maiores e nenhum scroll lateral. */
+.match .sc{white-space:normal;overflow-wrap:anywhere}
+.livehead .chip{color:var(--ink)}
+.chip{max-width:100%}
+.row>*,.spread>*,.kv>*,.live-controls>*{min-width:0}
+.wrap>[role="status"]{position:fixed!important;left:12px;right:12px;
+  bottom:calc(76px + max(env(safe-area-inset-bottom,0px),
+  var(--bottom-padding,0px)));z-index:96;margin:0!important;
+  pointer-events:none;box-shadow:0 8px 28px rgba(0,0,0,.35)}
+.p79-cal-row{border:1px solid var(--line);border-radius:.7rem;
+  padding:.45rem .55rem;margin:.35rem 0;overflow:hidden}
+.p79-cal-row.next{outline:2px solid var(--lime)}
+.p79-cal-meta{display:flex;gap:.3rem;flex-wrap:wrap}
+.p79-cal-meta .chip{font-size:.72rem;padding:.12rem .45rem}
+.p79-cal-teams{display:grid;grid-template-columns:1fr auto 1fr;
+  gap:.45rem;align-items:center;margin-top:.35rem}
+.p79-cal-teams>div{min-width:0;overflow-wrap:anywhere}
+.p79-cal-home{text-align:right}
+.p79-cal-score{font-weight:800;background:var(--surface2);
+  border:1px solid var(--line);border-radius:.5rem;
+  padding:.15rem .5rem;white-space:nowrap}
+.p79-cal-note{font-size:.78rem;color:var(--muted);
+  margin-top:.3rem;overflow-wrap:anywhere}
+.p79-tacbar{position:fixed;left:0;right:0;z-index:65;
+  bottom:calc(64px + max(env(safe-area-inset-bottom,0px),
+  var(--bottom-padding,0px)));
+  display:flex;gap:8px;padding:8px 10px;
+  background:var(--surface);border-top:1px solid var(--line);
+  box-shadow:0 -4px 18px rgba(0,0,0,.22)}
+.p79-tacbar button{flex:1;min-height:3rem;font-weight:800}
+.p79-details{margin-top:.55rem;border:1px solid var(--line);
+  border-radius:.7rem;padding:.45rem .6rem;background:var(--surface2)}
+.p79-details>summary{cursor:pointer;font-weight:700;
+  min-height:2.5rem;display:flex;align-items:center}
+@media (max-width:760px){
+  /* cabeçalho: menos altura, ação principal mais cedo */
+  .topbar-in{padding:.45rem 10px;gap:6px 10px}
+  .topbar .crest{width:34px;height:34px}
+  .topbar .clubname{font-size:1rem}
+  .topbar .sub{font-size:.74rem}
+  .topstats{gap:6px 10px;font-size:.8rem;width:100%}
+  .topstats b{font-size:.9rem;display:inline;margin-left:.25rem}
+  .topstats span{font-size:.66rem}
+  .topstats select{min-height:2.5rem;max-width:6.2rem}
+  .topbar .advance{flex:1 1 100%;padding:.55rem .8rem;
+    min-height:2.9rem}
+  input,select,textarea{font-size:16px}
+  button.p60-info{width:2.5rem;height:2.5rem;min-height:2.5rem}
+  button.p61-club{padding:.45rem .2rem;margin:-.45rem -.2rem}
+  /* diálogo (patrocinador/fim de época): cabe no ecrã */
+  .overlay{padding:10px 8px calc(10px +
+    max(env(safe-area-inset-bottom,0px),
+    var(--bottom-padding,0px)))}
+  .modal{padding:.9rem .85rem;max-height:calc(100dvh - 20px);
+    overflow-y:auto;overscroll-behavior:contain}
+  .modal h2{font-size:1.15rem;overflow-wrap:anywhere}
+  .modal h2 button.p61-club,.modal h3 button.p61-club{
+    padding:0;margin:0;text-decoration:none}
+  .offer{padding:.65rem .75rem}
+  .offer h3{margin:0 0 .2rem;font-size:1rem}
+  .offer .kv{padding:.16rem 0}
+  .offer p{margin:.25rem 0 0}
+  /* onze: campo inteiro visível, formação numa linha */
+  .card h2{font-size:1.08rem}
+  .p27-pitch{height:400px!important}
+  .p27-slot{width:68px}
+  .p27-slot .ball{width:34px;height:34px;font-size:.85rem}
+  .p27-slot .dn{font-size:.64rem}
+  .p27-slot .dm{font-size:.54rem}
+  .p27-slot .p48-role{display:none}
+  [role="group"][aria-label="Formação"],
+  [role="group"][aria-label="Formação em jogo"]{
+    display:flex;flex-wrap:nowrap;gap:5px}
+  [role="group"][aria-label="Formação"] button,
+  [role="group"][aria-label="Formação em jogo"] button{
+    flex:1 1 0;min-width:0;min-height:2.5rem;
+    padding:.35rem .2rem;font-size:.82rem;white-space:nowrap}
+  /* candidatos: mais opções visíveis na folha */
+  .p51-sheet{max-height:88dvh}
+  .p27-cands{gap:6px}
+  .p27-cand{display:grid;grid-template-columns:64px 1fr;
+    padding:.45rem .6rem;gap:4px 8px;align-items:start;
+    text-align:left}
+  .p27-cand>span{min-width:0!important}
+  .p27-cand .povr{font-size:1.02rem;min-width:60px}
+  .p27-cand>.chip{grid-column:2;justify-self:start;
+    font-size:.68rem;padding:.1rem .45rem}
+  [role="group"][aria-label="Ordenar candidatos"]{
+    display:flex;flex-wrap:nowrap;gap:5px;align-items:center}
+  [role="group"][aria-label="Ordenar candidatos"] button{
+    flex:1 1 0;min-width:0;padding:.35rem .1rem;
+    font-size:.74rem;line-height:1.15}
+  /* direto: controlos em 2 linhas, relato logo a seguir */
+  body.live-view .live-controls{gap:6px}
+  body.live-view .live-controls button{min-height:2.75rem;
+    padding:.4rem .55rem;font-size:.88rem}
+  body.live-view .livehead{top:0}
+  .live-tools{gap:6px}
+  .live-tools button{min-height:2.5rem;padding:.35rem .55rem;
+    font-size:.82rem}
+  /* tabela e página do clube mais densas */
+  .tbl td{padding:.3rem .2rem}
+  .tbl .crest.sm{width:24px;height:24px}
+  .p61-sheet{max-height:94dvh;padding:.6rem .8rem
+    calc(.8rem + max(env(safe-area-inset-bottom,0px),
+    var(--bottom-padding,0px)))}
+  .p61-head .crest{width:44px;height:44px}
+  .p61-keys{gap:6px;margin:8px 0 2px}
+  .p61-key{padding:.4rem .55rem}
+  .p61-kits svg{max-width:56px!important}
+  button.p61-prow{padding:.45rem .55rem;margin:.25rem 0}
+  .moresheet-in{max-height:88dvh}
+  .moresheet-grid button{min-height:2.9rem}
+  .p49-teamnav{gap:6px}
+  .p49-navbtn{min-height:3rem;padding:.5rem .65rem}
+}
+@media (max-width:380px){
+  .p27-pitch{height:380px!important}
+  .p27-slot{width:62px}
+  .topstats{gap:5px 8px}
+}
+
+/* ===== FASE 87 — auditoria Android 390x844 (correcoes) =====
+   Antes (probe emulado, caminho do Tiago): cabecalho ~225px,
+   guarda-redes do onze sob a barra inferior, comentarios a
+   ~1850px (definicoes antes do relato: a transformacao da
+   fase 79 procurava o titulo antigo do relato e a fase 85
+   mudou-o para Comentarios), barra fixa da Tatica a tapar
+   RB/CB/LB e nomes de equipas na Tabela com 32px de alvo. */
+@media (max-width:760px){
+  .topbar-in{padding:.4rem 10px;gap:4px 8px}
+  .topbar .crest{width:30px;height:30px}
+  .topbar .clubname{font-size:.98rem;white-space:nowrap;
+    overflow:hidden;text-overflow:ellipsis;
+    max-width:calc(100vw - 72px)}
+  .topbar .sub{font-size:.7rem;white-space:nowrap;
+    overflow:hidden;text-overflow:ellipsis;
+    max-width:calc(100vw - 72px)}
+  .topstats{gap:4px 9px;font-size:.78rem}
+  .topstats span{font-size:.58rem}
+  .topstats b{font-size:.84rem}
+  .topstats select{min-height:2.25rem;padding:.12rem .3rem;
+    max-width:5.4rem}
+  .topbar .advance{min-height:2.6rem;padding:.45rem .7rem}
+  .p27-pitch{height:min(400px,calc(100dvh - 445px))!important;
+    min-height:300px}
+  .p87-tac{padding-bottom:96px}
+  .p87-tac h2{font-size:1rem}
+  .p87-tac .p49-teamnav{display:grid;
+    grid-template-columns:1fr 1fr;gap:6px}
+  .p87-tac .p49-navbtn{min-height:3rem;padding:.4rem .55rem}
+  .p87-tac .p27-pitch{
+    height:min(300px,calc(100dvh - 545px))!important;
+    min-height:272px}
+  .p87-tac .p27-slot{width:64px}
+  .p87-tac .p27-slot .ball{width:30px;height:30px}
+  .p87-tac .p27-slot .dn{font-size:.6rem}
+  .tbl button.p61-club{padding:.55rem .2rem;
+    margin:-.55rem -.2rem;min-height:2.5rem}
+  .p85-feed-card{margin-top:10px}
+}
+.p88-commentary{position:absolute;left:8px;right:8px;bottom:8px;z-index:6;pointer-events:none;display:grid;gap:4px;max-width:760px;margin:0 auto}
+.p88-phase{justify-self:start;background:#ffd200;color:#14210f;font-weight:900;border-radius:999px;padding:.18rem .55rem;font-size:.78rem;line-height:1.2;box-shadow:0 2px 10px rgba(0,0,0,.28)}
+.p88-line{position:relative;background:rgba(5,18,12,.9);color:#fff;border-radius:.65rem;padding:.45rem .65rem .45rem .9rem;font-size:.92rem;line-height:1.3;box-shadow:0 3px 14px rgba(0,0,0,.3)}
+.p88-line::before{content:"";position:absolute;left:0;top:0;bottom:0;width:.32rem;border-radius:.65rem 0 0 .65rem;background:var(--p88bar,#ffd200)}
+.p88-line .mn{font-weight:900;color:#ffd200;margin-right:.45rem}
+.p88-line.prev{opacity:.8;font-size:.84rem}
+@media (max-width:760px){.p88-commentary{left:6px;right:6px;bottom:6px}.p88-line{font-size:.84rem;padding:.38rem .55rem .38rem .8rem}.p88-line.prev{display:none}.p88-phase{font-size:.72rem}}
+@media (prefers-reduced-motion:reduce){.p88-commentary,.p88-line,.p88-phase{transition:none!important;animation:none!important}}
+
+.corr-adj{margin-top:14px}
+.corr-adj .row{gap:.6rem;flex-wrap:wrap}
+button.corr-big{min-height:3.2rem;padding:.7rem 1.4rem;font-size:1.05rem;flex:1 1 10rem}
+.corr-result-head{padding:1.2rem 1rem}
+.corr-score-row{display:flex;align-items:center;justify-content:center;gap:1rem;flex-wrap:wrap}
+.corr-team{font-size:clamp(1.05rem,4vw,1.6rem);font-weight:700;flex:1 1 8rem}
+.corr-team.r{text-align:right}.corr-team.l{text-align:left}
+.corr-score{font-size:clamp(2.8rem,10vw,4.6rem);font-weight:800;line-height:1;white-space:nowrap}
+.corr-list{margin:.2rem 0;padding-left:1.1rem}
+.corr-stat{display:grid;grid-template-columns:1fr auto 1fr;gap:.8rem;padding:.45rem 0;border-bottom:1px solid var(--line);align-items:center}
+.corr-stat b:first-child{text-align:right}
+.corr-stat span{color:var(--muted);font-size:.92rem;text-align:center}
+.corr-stat-head{border-bottom:2px solid var(--line)}
+.corr-rules-table{width:100%}
+@media (max-width:640px){.corr-team{flex-basis:6rem}.corr-score-row{gap:.5rem}}
+/* ===== FASE 102 — momentos dramáticos + identidade visual ===== */
+:root{--p102-club:#0b5a3c;--p102-club2:#ffffff;--p102-ball-bg:#ffffff;--p102-ball-fg:#123}
+.p102-chip{display:inline-flex;width:26px;height:26px;align-items:center;justify-content:center;flex:0 0 auto;vertical-align:middle;margin:0 2px}
+.p102-chip svg{width:100%;height:100%;display:block;filter:drop-shadow(0 1px 2px rgba(0,0,0,.35))}
+.p102-chip.sm{width:20px;height:20px}
+.p102-chip.lg{width:38px;height:38px}
+.tbl .p102-chip,.match .p102-chip{width:20px;height:20px}
+.topbar .p102-chip{width:30px;height:30px}
+.teamcard .p102-chip{width:24px;height:24px}
+body.live-view .livehead .bigscore .p102-chip{width:24px;height:24px}
+.tabs button.on{box-shadow:inset 0 -3px 0 var(--p102-club)}
+.bottomnav button.on{box-shadow:inset 0 3px 0 var(--p102-club)}
+.p27-slot .ball,.dot .ball{background:var(--p102-ball-bg);color:var(--p102-ball-fg);border-color:var(--p102-club);text-shadow:0 1px 3px rgba(0,0,0,.55)}
+.p102-tv{background:linear-gradient(160deg,#0b1220 0%,#10261b 70%,#0b1220 100%);color:#fff;border-radius:16px;padding:14px 16px 12px;margin:12px 0;box-shadow:0 10px 28px rgba(0,0,0,.4)}
+.p102-tv-comp{text-align:center;margin:0;opacity:.85;font-size:.85rem;font-weight:700;letter-spacing:.03em}
+.p102-tv-head{text-align:center;margin:.15rem 0 .4rem;font-weight:900;letter-spacing:.04em;font-size:clamp(1.15rem,4.6vw,1.7rem);line-height:1.15}
+.p102-tv-score{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px}
+.p102-tv-team{display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center;min-width:0}
+.p102-tv-team .crest{width:64px;height:64px}
+.p102-tv-team b{font-size:clamp(.92rem,3.4vw,1.15rem);line-height:1.15;overflow-wrap:anywhere}
+.p102-tv-bs{font-size:clamp(2.5rem,10vw,4.2rem);font-weight:900;line-height:1;text-align:center;white-space:nowrap}
+.p102-tv-pens{display:block;font-size:.95rem;font-weight:700;opacity:.9}
+.p102-tv-sub{text-align:center;margin:.3rem 0 0;font-weight:700;font-size:clamp(.9rem,3.4vw,1.05rem)}
+.p102-tv-scorers{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px;padding-top:8px;border-top:1px solid rgba(255,255,255,.25);font-size:.85rem}
+.p102-tv-scorers span:last-child{text-align:right}
+.p102-kitstrip{display:flex;justify-content:center;gap:22px;flex-wrap:wrap;margin-top:10px}
+.p102-kitstrip-side{display:inline-flex;align-items:center;gap:6px}
+@media (max-width:640px){
+  .p102-tv{padding:12px 10px 10px}
+  .p102-tv-team .crest{width:52px;height:52px}
+  .p102-tv .p102-chip.lg{width:32px;height:32px}
+  .p102-tv-score{gap:6px}
+}
+
+/* ===== Fase 104: correções de menus reportadas a jogar =====
+   Escolher clube, onze no campo e onze em lista legíveis no
+   telemóvel: sem nomes partidos a meio da palavra, sem colunas
+   apertadas, overall legível e alinhamento consistente. */
+html{scroll-padding-top:14px}
+.card h2,.card h3{overflow-wrap:normal;word-break:normal;hyphens:none}
+.spread>h2{flex:1 1 auto;min-width:min(220px,100%)}
+/* escolher clube: 1 coluna no telemóvel, força alinhada à direita */
+.teamcard .nm{overflow-wrap:normal;word-break:normal;hyphens:none}
+.teamcard .rt{margin-left:auto;text-align:right;white-space:nowrap;flex:0 0 auto}
+.teamcard .rt .tiny{display:block}
+.p104-tc-main{flex:1 1 auto;min-width:0}
+@media (max-width:640px){
+  .teamgrid{grid-template-columns:1fr;gap:8px}
+  .teamcard{padding:.6rem .7rem;gap:8px;min-height:3.6rem}
+  .teamcard .crest{width:36px;height:36px}
+  .teamcard .nm{font-size:1rem}
+  .teamcard .rt b{font-size:1.1rem}
+}
+/* onze no campo: bolinha sólida (equipamento só no aro), campo
+   mais alto e nomes sem sobreposição */
+.p27-slot .ball,.dot .ball{background:#ffffff;color:#14202b;
+  border:3px solid var(--p102-club);
+  box-shadow:0 0 0 2px var(--p102-club2),0 1px 4px rgba(0,0,0,.45);
+  text-shadow:none}
+.p27-slot .ball.eff-warn{background:#fff6d8;color:#5c2e00}
+.p27-slot .ball.eff-bad{background:#ffe9d2;color:#5c2e00}
+.p27-slot .ball.eff-crit{background:#ffd9d2;color:#6b0f06}
+.p27-slot .dn{overflow-wrap:normal;word-break:normal;hyphens:none}
+.p802-info{width:2.1rem;height:2.1rem;min-width:2.1rem;min-height:2.1rem;
+  padding:0;font-size:.95rem}
+@media (max-width:760px){
+  .p27-pitch{height:540px!important;min-height:540px}
+  .p87-tac .p27-pitch{height:500px!important;min-height:500px}
+  .p27-slot{width:66px;gap:0}
+  .p27-slot .ball{width:34px;height:34px;font-size:.86rem}
+  .p27-slot .sp{font-size:.58rem;padding:.04rem .34rem}
+  .p27-slot .dn{font-size:.62rem;line-height:1.08;padding:.08rem .3rem}
+  .p27-slot .dm{font-size:.54rem;padding:.05rem .24rem}
+}
+@media (max-width:380px){
+  .p27-pitch{height:520px!important;min-height:520px}
+  .p27-slot{width:62px}
+}
+/* onze em lista (cartão inicial): 1 coluna, chips/nome/overall
+   alinhados na mesma linha */
+.p104-xilist{display:grid;grid-template-columns:1fr;gap:2px;margin:8px 0}
+@media (min-width:761px){.p104-xilist{grid-template-columns:1fr 1fr;column-gap:18px}}
+.p104-xirow{display:flex;align-items:center;gap:8px;padding:.34rem 0;
+  border-bottom:1px dashed var(--line);min-width:0}
+.p104-xirow:last-child{border-bottom:none}
+.p104-xirow .p104-xiname{flex:1 1 auto;min-width:0;font-weight:700;
+  overflow-wrap:normal;word-break:normal;hyphens:none}
+.p104-xirow .p104-xiovr{flex:0 0 auto;font-weight:800;color:var(--green);
+  font-variant-numeric:tabular-nums;text-align:right;min-width:2rem}
+.p104-xihead h2{flex:1 1 auto;min-width:min(220px,100%)}
+
+/* ===== Menus clean: auditoria a todos os ecrãs =====
+   Uma só grelha de leitura em todo o jogo: rótulo à esquerda,
+   valor alinhado à direita; nomes nunca partidos a meio da
+   palavra; botões nunca espremidos; emblema sem equipamento
+   duplicado nas linhas de jogo/tabela no telemóvel. */
+/* pares rótulo/valor (Painel, Mercado, Juniores, fichas…) */
+.kv{display:grid;grid-template-columns:minmax(0,1fr) auto;
+  gap:4px 14px;align-items:baseline}
+.kv>*{min-width:0}
+.kv>b,.kv>span:last-child:not(:first-child){text-align:right;
+  overflow-wrap:normal;word-break:normal;hyphens:none}
+.kv>span:first-child{overflow-wrap:normal;word-break:normal}
+/* títulos inteiros, sem partir palavras */
+h1,h2,h3,.card h2,.card h3{overflow-wrap:normal;
+  word-break:normal;hyphens:none}
+.spread{align-items:flex-start}
+.spread>h2,.spread>h3{flex:1 1 auto;min-width:min(200px,100%)}
+.spread>.chip,.spread>button{flex:0 0 auto}
+/* ritmo da época (Painel): chips e botões em linhas próprias */
+.row:has(>button[data-act="p101-next"]){display:grid;
+  grid-template-columns:1fr 1fr;gap:8px}
+.row:has(>button[data-act="p101-next"])>.chip{
+  grid-column:1/-1;text-align:center;padding:.4rem .7rem}
+.row:has(>button[data-act="p101-next"])>button{
+  width:100%;min-height:3rem;font-size:.95rem}
+.row:has(>button[data-act="p101-next"])>
+  button[data-act="p101-next"]{grid-column:1/-1;flex:none}
+/* melhor onze: botões iguais, dois por linha */
+.row:has(>button[data-act="p27-auto"]){display:grid;
+  grid-template-columns:1fr 1fr;gap:8px;align-items:stretch}
+.row:has(>button[data-act="p27-auto"])>span{grid-column:1/-1}
+.row:has(>button[data-act="p27-auto"])>button{width:100%;
+  min-height:2.9rem}
+/* linhas de jogador (Mercado/Plantel): posição, overall, nome;
+   ações numa linha própria por baixo */
+.prow{display:grid;grid-template-columns:auto auto minmax(0,1fr);
+  gap:6px 10px;align-items:start}
+.prow>.poschip{margin-top:2px}
+.prow>.povr{min-width:2.2rem;text-align:center}
+.prow>span[style]{min-width:0!important}
+.prow b{overflow-wrap:normal;word-break:normal}
+.prow>.row,.prow>div.row{grid-column:1/-1;display:flex;
+  flex-wrap:wrap;gap:8px;align-items:center;width:100%}
+.prow>.row>button{flex:1 1 7.5rem;min-height:2.75rem}
+.prow>.row .chip{flex:1 1 100%;text-align:left}
+.prow>.row>span{flex:1 1 100%;text-align:left!important}
+.prow>.row .p102-chip{display:none}
+.prow .attrs{gap:4px 10px}
+/* ficha do clube: linhas de jogador alinhadas */
+button.p61-prow{display:grid;
+  grid-template-columns:auto minmax(0,1fr) auto auto;
+  gap:4px 10px;align-items:center}
+button.p61-prow>.poschip{grid-area:1/1}
+button.p61-prow>.main:not(.poschip){grid-area:1/2;min-width:0}
+button.p61-prow>.p61-ovr{grid-area:1/3}
+button.p61-prow>.p61-form{grid-area:1/4}
+button.p61-prow>.chip{grid-area:2/2;justify-self:start}
+.p61-prow .nm,.p61-prow .sub{overflow-wrap:normal;
+  word-break:normal;hyphens:none}
+/* jogos «vs»: casa à direita, fora à esquerda, marcador ao meio */
+.p79-cal-teams{display:grid;grid-template-columns:minmax(0,1fr) auto
+  minmax(0,1fr);gap:8px;align-items:center}
+.p79-cal-teams>div{display:flex;align-items:center;gap:6px;
+  min-width:0;overflow-wrap:normal;word-break:normal}
+.p79-cal-home{justify-content:flex-end;text-align:right}
+.p79-cal-teams .crest{width:28px;height:28px;flex:0 0 auto}
+.bigscore{display:grid;grid-template-columns:minmax(0,1fr) auto
+  minmax(0,1fr);gap:10px;align-items:center}
+.bigscore .bt{display:flex;align-items:center;gap:6px;min-width:0;
+  overflow-wrap:normal;word-break:normal}
+.bigscore .bt.r{justify-content:flex-end;text-align:right}
+.bigscore .bt.l{justify-content:flex-start;text-align:left}
+.bigscore .crest{width:34px;height:34px;flex:0 0 auto}
+.corr-score-row{display:grid;grid-template-columns:minmax(0,1fr) auto
+  minmax(0,1fr);gap:10px;align-items:center}
+.corr-team{display:flex;align-items:center;gap:6px;min-width:0;
+  overflow-wrap:normal;word-break:normal}
+.corr-team.r{justify-content:flex-end;text-align:right}
+.corr-team.l{justify-content:flex-start;text-align:left}
+.corr-team .crest{width:36px;height:36px;flex:0 0 auto}
+.corr-team>*{min-width:0}
+.corr-team button.p61-club{overflow-wrap:normal;word-break:normal;
+  text-align:inherit}
+@media (max-width:640px){
+  .corr-team{font-size:1rem;gap:4px}
+  .corr-team .crest{width:30px;height:30px}
+  .corr-score{font-size:2.6rem}
+  .p102-kitstrip{flex-direction:row;gap:8px 16px;font-size:.85rem}
+}
+.match .t{overflow-wrap:normal;word-break:normal}
+.match .crest{width:28px;height:28px;flex:0 0 auto}
+.p102-kitstrip{gap:14px;margin-top:8px}
+.p102-kitstrip .p102-chip{width:22px;height:22px}
+/* Painel: próximo jogo sem lista do onze; botões grandes */
+.p105-next .row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.p105-next .row>button{width:100%;min-height:3.1rem}
+.p105-next .row>button.primary{grid-column:1/-1;flex:none;
+  font-size:1.08rem}
+/* detalhes fechados (ex.: Mundo IA no Mercado) */
+details.card>summary{cursor:pointer;font-weight:800;
+  font-size:1.05rem;min-height:2.75rem;display:flex;
+  align-items:center;list-style:none}
+details.card>summary::-webkit-details-marker{display:none}
+details.card>summary::after{content:"▸";margin-left:auto;
+  color:var(--muted);font-weight:800}
+details.card[open]>summary::after{content:"▾"}
+/* candidatos: ordenar em grelha igual */
+[role="group"][aria-label="Ordenar candidatos"]{display:grid!important;
+  grid-template-columns:repeat(4,1fr);gap:6px;align-items:stretch}
+[role="group"][aria-label="Ordenar candidatos"]>span{
+  grid-column:1/-1}
+[role="group"][aria-label="Ordenar candidatos"] button{
+  width:100%;min-height:2.75rem;padding:.35rem .15rem;
+  font-size:.8rem;line-height:1.15}
+.p27-cand .nm{overflow-wrap:normal;word-break:normal}
+/* direto: minuto centrado sob o marcador */
+.livemin{display:block;text-align:center;font-size:1.15rem;
+  margin:.15rem 0 0}
+.livehead .chip{white-space:normal}
+@media (max-width:760px){
+  /* cabeçalho compacto: clube, números numa faixa, avançar */
+  .topbar-in{padding:.45rem 10px;gap:5px 8px}
+  .topbar .p102-chip{display:none}
+  .topstats{flex:1 1 100%;width:100%;display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 10px;
+    align-items:end}
+  .topstats>div{min-width:0}
+  .topstats b{display:block;font-size:.86rem;line-height:1.15;
+    white-space:nowrap}
+  .topstats span{font-size:.58rem;white-space:nowrap}
+  .topstats select{max-width:4.6rem;min-height:2.3rem;
+    padding:.1rem .25rem;font-size:.8rem}
+  .topbar .advance{flex:1 1 100%;min-height:2.75rem;
+    padding:.5rem .8rem}
+  .topstats .advance{grid-column:2/-1;width:100%}
+  .topstats select{width:100%;max-width:none;min-height:2.75rem}
+  /* tabela: sem equipamento duplicado, linhas mais baixas */
+  .tbl .p102-chip,.match .p102-chip,.p79-cal-teams .p102-chip,
+  .bigscore .p102-chip,.corr-team .p102-chip{display:none}
+  .tbl td{padding:.38rem .25rem}
+  .tbl .crest.sm{width:26px;height:26px;vertical-align:middle}
+  .tbl button.p61-club{font-weight:700}
+  /* cartões e botões grandes e claros */
+  .card{padding:.85rem}
+  button{min-height:2.75rem}
+  button.small{min-height:2.75rem}
+  .p52-navgrid{grid-template-columns:1fr 1fr}
+  .moresheet-grid{grid-template-columns:1fr 1fr}
+  .moresheet-grid button{min-height:3.1rem}
+  .shortcuts button,.p27-quick button{flex:1 1 42%;
+    min-height:3rem}
+  .chip{text-align:left}
+  .p79-cal-meta .chip{text-align:center}
+  .kv>b,.kv>span:last-child:not(:first-child){max-width:62vw}
+  .prow{padding:.65rem .7rem}
+  .p61-keys{grid-template-columns:1fr 1fr}
+  .neggrid{grid-template-columns:1fr 1fr}
+  .p802-confirm button{flex:1 1 100%;min-height:3.1rem}
+  .p802-confirm .primary{order:-1}
+}
+@media (max-width:380px){
+  .topstats{gap:5px}
+  .topstats b{font-size:.8rem}
+  [role="group"][aria-label="Ordenar candidatos"]{
+    grid-template-columns:1fr 1fr}
+}
+@media (min-width:761px){
+  .teamcard .nm{overflow-wrap:break-word}
+  .prow>.row>button{flex:0 1 auto;min-width:8rem}
+}
+/* menu principal do Painel: data, próximo jogo, botões grandes */
+.p105-hub{margin-bottom:14px}
+.p105-date{font-size:1.35rem;font-weight:900;text-align:center;
+  line-height:1.15}
+.p105-nextmatch{text-align:center;color:var(--muted);
+  margin:.3rem 0 .8rem;font-size:.95rem}
+.p105-nextmatch b{color:var(--ink)}
+.p105-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.p105-grid button{min-height:4.6rem;border-radius:1rem;
+  display:flex;flex-direction:column;align-items:center;
+  justify-content:center;gap:4px;font-size:1.02rem;padding:.7rem .5rem}
+.p105-grid button .ic{font-size:1.6rem;line-height:1}
+.p105-grid button .sub{font-size:.74rem;font-weight:500;
+  color:var(--muted);line-height:1.25}
+.p105-grid button.primary .sub{color:rgba(255,255,255,.85)}
+@media (min-width:761px){
+  .p105-grid{grid-template-columns:repeat(3,1fr)}
+  .p105-grid button{min-height:5.2rem}
+}
+/* competições: linhas, histórico e estatísticas */
+.p105-comp{border:1px solid var(--line);border-radius:.85rem;
+  padding:.6rem .75rem;margin:.5rem 0;background:var(--surface)}
+.p105-comp .spread{align-items:center}
+.p105-det{margin-top:.45rem}
+.p105-det>summary{cursor:pointer;font-weight:700;
+  min-height:2.5rem;display:flex;align-items:center;
+  color:var(--green)}
+.p105-detail h4{margin:.6rem 0 .3rem;font-size:.95rem}
+.p105-stats{display:grid;grid-template-columns:1fr;gap:4px 18px}
+.p105-country{border:1px solid var(--line);border-radius:.85rem;
+  padding:.45rem .75rem;margin:.5rem 0}
+.p105-country>summary{cursor:pointer;font-weight:800;
+  min-height:2.75rem;display:flex;align-items:center}
+@media (min-width:761px){
+  .p105-stats{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="boot" style="max-width:34rem;margin:18vh auto 0;padding:1.2rem;text-align:center">
+<p style="font-size:1.35rem;font-weight:800;margin:0 0 .4rem">Rumo ao Estrelato</p>
+<p id="boot-msg" style="color:var(--muted);margin:0">A carregar o jogo…</p>
+</div>
+<noscript><p style="text-align:center;padding:1rem">Este jogo precisa de JavaScript ativo.</p></noscript>
+<script defer src="game-1.js"></script>
+<script defer src="game-2.js"></script>
+<script defer src="game-3.js"></script>
+<script defer src="game-4.js"></script>
+<script>
+/* Arranque (versão 2026-12-28-f6d32f2f09f8): junta as partes game-1..4.js e executa o
+   código do jogo como um só script, tal como no ficheiro único original.
+   Saves/carreira: mesmas chaves localStorage de sempre. */
+window.__RUMO_VERSION__ = "2026-12-28-f6d32f2f09f8";
+document.addEventListener("DOMContentLoaded", function () {
+  var boot = document.getElementById("boot");
+  var code = window.__RUMO_GAME__;
+  if (!code || code.length < 1000000) {
+    var msg = document.getElementById("boot-msg");
+    if (msg) msg.innerHTML = "Não foi possível carregar o jogo. " +
+      '<a href="" onclick="location.reload();return false">Tentar outra vez</a>';
+    return;
+  }
+  window.__RUMO_GAME__ = null;
+  if (boot) boot.remove();
+  var sc = document.createElement("script");
+  sc.textContent = code;
+  document.body.appendChild(sc);
+});
+</script>
+
+</body>
+</html>

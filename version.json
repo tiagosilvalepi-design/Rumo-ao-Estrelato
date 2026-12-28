@@ -1,0 +1,37 @@
+{
+  "app": "Rumo ao Estrelato",
+  "version": "2026-12-28-f6d32f2f09f8",
+  "sourceSha256": "f6d32f2f09f85ab15c14161a62e5eed13f9d82a6548a79c9feee21f33924335b",
+  "files": [
+    {
+      "path": "index.html",
+      "size": 76561,
+      "sha256": "bbbd6131de3031c138770d572abb76666814992a2ab817252bbe22794a229ec4"
+    },
+    {
+      "path": "game-1.js",
+      "size": 4787160,
+      "sha256": "e136beee5834d0f990775a22c60eb9dbac73ea7aefb083af367a296210d7c48a"
+    },
+    {
+      "path": "game-2.js",
+      "size": 4710714,
+      "sha256": "b278a9f676bc9e8da9cb4fb7db0ba81f3cde74df1de145ae8271dcea4cd22b47"
+    },
+    {
+      "path": "game-3.js",
+      "size": 4533026,
+      "sha256": "d41d8bfa50fad4dcd32ec21415f16ee3342f09244ad3a76501ce1aacc1cd7941"
+    },
+    {
+      "path": "game-4.js",
+      "size": 4820498,
+      "sha256": "b7969c335be6d4e9c45ffd11bb38128cb0e68d0d16eeae31f85494e1b547e034"
+    },
+    {
+      "path": "assets/three.min.js",
+      "size": 865452,
+      "sha256": "9ff3d7a095dfd46012bbb01c48589fa0158e264d16c5a9ae262819def898df1b"
+    }
+  ]
+}
