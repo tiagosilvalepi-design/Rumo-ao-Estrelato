@@ -1,147 +1,147 @@
 {
   "app": "Rumo ao Estrelato",
-  "version": "2026-12-29-503999b0d474-r29",
-  "sourceSha256": "503999b0d47456d74f615518ac2a3f53da5e108ad171cb51e388126184450faf",
+  "version": "2026-12-29-1060ad211439-r30",
+  "sourceSha256": "1060ad21143923b4a337a9e4cb0d6cd4f1022e977d700f287dd16c87cb7f5ac1",
   "files": [
     {
       "path": "index.html",
       "size": 77540,
-      "sha256": "fe63f6c5f5fe4481d4c5b9a31d8c5b08fee09ea8922ed44a19dbacfd2eb95e94"
+      "sha256": "c0f484b16ecef88b112559693fbbe241454fc96abbf84592d52c3cf77428f4e4"
     },
     {
       "path": "game-01.js",
       "size": 800000,
-      "sha256": "031600f273bf1c0cb0738bb305be0774e77e82bb7053c9e85c96c6d2802d9a85"
+      "sha256": "e92a63ce66402c8226ec092d7071e9b40a07bcb99bb1ee71dc2690a3e3c78570"
     },
     {
       "path": "game-02.js",
       "size": 800000,
-      "sha256": "f3487f66d7457b890078c8e624523b4324a97212cb66a09dbe9dd95818a0b323"
+      "sha256": "6b1e692a2d2ecd255bb36e0f022106b0f0dd51157d0fc7be3eeb2953ae247d7f"
     },
     {
       "path": "game-03.js",
       "size": 800000,
-      "sha256": "50b98cc9662a1611cc8d0e3ae38081d017c6a4b5611fea41ae1808cff5f3fb51"
+      "sha256": "e39cf1a036c0c37cf609b6b33f6151c35e28b507b74cadb2489df3e363213620"
     },
     {
       "path": "game-04.js",
       "size": 800000,
-      "sha256": "dbff69c01d8308897bf973cb6ccd24e972c050ec126c54d8afc98cf5735c195d"
+      "sha256": "e197e938f4c7a1445720d1b05735998d2e586f57d5c923e8bddaacbcb8cdaaeb"
     },
     {
       "path": "game-05.js",
       "size": 800000,
-      "sha256": "6fc6ccfd177277f1048079964727d18c903741a98ed01c88dc13bade084f154d"
+      "sha256": "2911bcb945c9e99ac24caef01877921c2ae48645dd1cb17866d08a121318d50a"
     },
     {
       "path": "game-06.js",
       "size": 799999,
-      "sha256": "1d658adee00f27aec94dca61f192c64c095b45b8374868bd25ad552ecd7dd74b"
+      "sha256": "cac76362d1a460b87ad4de502d7eef5d9749ad104feca9b150c9b9889392d70d"
     },
     {
       "path": "game-07.js",
       "size": 800000,
-      "sha256": "068e9db4c726b5c01c70bc05edaddb34e709a24569eefe16c6a5ebe0bc13b037"
+      "sha256": "07b7fbf0f99b3e548ccf105f6cf772ece1d9972776990e82dca9bd496c9e0ea2"
     },
     {
       "path": "game-08.js",
       "size": 800000,
-      "sha256": "9e1af2369a03f6ef472bce94819c0eaa06c869d107d26fbb0453305a288ccc37"
+      "sha256": "472c6df7c6e12100a087c6c1b020b8e17152f83052be645e1b1d0647270dd4df"
     },
     {
       "path": "game-09.js",
       "size": 800000,
-      "sha256": "8f7252723f239f7d1f76d3178c9ad17950794c4cdd16bd9daf28641f06b5b5f9"
+      "sha256": "9b26529b6211978b3c7910d662e212053adf457f9b4b2f730623a1e217021091"
     },
     {
       "path": "game-10.js",
       "size": 800000,
-      "sha256": "ccd1c2e46e56001e924173c622e072588f0f89848bb66a1b412e985530a5447e"
+      "sha256": "fbaa454ea79dd81e088b807e69a74469e85b22c1dedab6eb9ce927d62eb2ac2b"
     },
     {
       "path": "game-11.js",
       "size": 800000,
-      "sha256": "16d4d2f321daecc95a37b4d430fe6a965e0fb482c10451d22f494570e10325cb"
+      "sha256": "a8e17b9108586372f72c137a28ae13f897880dd3b23c2b794da4a38603904c4e"
     },
     {
       "path": "game-12.js",
       "size": 800000,
-      "sha256": "39ca35b124979649552cb7567db0aab18f67cac18f99051f64661e3e7dd5466b"
+      "sha256": "f645c26b0e977380d5005047a23d7835649911a4937fb4e6f905d223fad4457c"
     },
     {
       "path": "game-13.js",
       "size": 800000,
-      "sha256": "22f4cbcb7d36fcf9feecc543043c894991a536077ca5e4dd608b69fa78ea87c3"
+      "sha256": "2006efa579d289178059ec7efe87d0138d6c68e0e6b0656a0daf04c517b790e9"
     },
     {
       "path": "game-14.js",
       "size": 800000,
-      "sha256": "565c227cb14dc6a4c19394e437b4d9fcfd60986ab0df7b54f23a0424bb7eadfb"
+      "sha256": "b2da905323064159c8e63cc305e4909b90bb76c4de62ef5981808c12db8eca80"
     },
     {
       "path": "game-15.js",
       "size": 800000,
-      "sha256": "4906b4abde97b20ff3d0d9f00f5d733e0affe6f776bc7d956984c21360ef2c69"
+      "sha256": "3be875f7029b5a77b17775b17f93e27805eabe1c51049a5447e0c98f3c51f4be"
     },
     {
       "path": "game-16.js",
       "size": 800000,
-      "sha256": "c0e4a2ca65a7de0446e98f9ca94dc8b6d92abafae97d729b9790f77a3951d761"
+      "sha256": "59b0c3404c8d117fa3f3c16ef9f442395e7b9baa7e2d9a7b22a8e388c1b5827f"
     },
     {
       "path": "game-17.js",
       "size": 800000,
-      "sha256": "6263ef37e13f952e98e92238cf06cb0ab9bab87a3f3273e69bda92def5559fe8"
+      "sha256": "13ae53fbdd6fe32ab6f48b1baa5df6254cae192a20ff93431f65a1eb9c38eba5"
     },
     {
       "path": "game-18.js",
       "size": 800000,
-      "sha256": "3ee3f6f1c6805974f0ceef519f9ec8095327d6648b67d030485afa8c136d310d"
+      "sha256": "7cce240273e6fd81cbf430bb537e3a4861499d739e0989886d50bc1739ca2fe8"
     },
     {
       "path": "game-19.js",
       "size": 800000,
-      "sha256": "7b47c446672b7ab34ce4d49cb709bc82d78e6682fd8dcf8a47b23eca16666a04"
+      "sha256": "6260c5a6d16a08b500ee635a85ce4ecc3e01b034518041492f5bbae0a5113e54"
     },
     {
       "path": "game-20.js",
       "size": 800000,
-      "sha256": "f3f002b0fc052d8f3cee5aa5ab6e7ea3e237a05783b9d2ddbeb920ec7ddd93bc"
+      "sha256": "c5e2c8a6f87fb3c1280e0ed34f537dd171b1e130b027f59defffe591eb3b4acb"
     },
     {
       "path": "game-21.js",
       "size": 800000,
-      "sha256": "ad8c8450b97b15138f39978daee8a7e9c9cac346341bfcd759bee938555ae789"
+      "sha256": "3dd2b9bd77c746f71c5899a0c0c3762f59149348b4ccfebb60f8f37dc1a1c905"
     },
     {
       "path": "game-22.js",
       "size": 800000,
-      "sha256": "a8893ba0636b2916a0543889ce8e1b59f9c5ff10a3925352b9f34bdd0f58a14c"
+      "sha256": "e972fc133a646c853499a1a9f5dcd3ab9f7ddf4eec187cc7095f084928a8f553"
     },
     {
       "path": "game-23.js",
       "size": 800000,
-      "sha256": "9e87b859f29fb84b67bfef9daf91f0789a534f1b01b64eabf77ae59156f3faef"
+      "sha256": "d9f995bfa94f62838a714f7c9aec8c692d5e37fd2889a42be63f5f962dbdd04a"
     },
     {
       "path": "game-24.js",
       "size": 800000,
-      "sha256": "f49bcbae1f2b3d9f6f57930cbe63ed3cc8c84fd4aec42850bef080276a2c72c9"
+      "sha256": "379f39b47f2217c03147a20f7088213bb12cd35cfbc74abcc7af91b294e44997"
     },
     {
       "path": "game-25.js",
       "size": 800000,
-      "sha256": "c5c287e6cc5e721e4e1c204339d98b096f59ebafe5e2b870f0dc14fceb45b978"
+      "sha256": "d133f982b7cf86ca02764d04614650ac534fffa83203621fa2b8b0381dcea2d1"
     },
     {
       "path": "game-26.js",
       "size": 800000,
-      "sha256": "d6b48cb7c55f76713fdad4e599e424a30921fb4c1f6bee9c36601e5ede1f845e"
+      "sha256": "91d5d2a51d18b3ec89fb14e64b553ae427f0ed3d2d4ac31094a89d7c5608a5c6"
     },
     {
       "path": "game-27.js",
-      "size": 463394,
-      "sha256": "286deb9123e99fbb1aa7e8db3cb5034fcd16a9b6ce5c68f4bd2f1b124fcef520"
+      "size": 556883,
+      "sha256": "f3deaf624b132dfc5323060fa584f0256e9dad49e717f217e3e62dfd01e45063"
     },
     {
       "path": "assets/three.min.js",
