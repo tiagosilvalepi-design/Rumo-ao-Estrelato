@@ -1423,50 +1423,105 @@ details.card[open]>summary::after{content:"▾"}
 @media (min-width:761px){
   .p105-stats{grid-template-columns:1fr 1fr}
 }
+
+/* Fase 150: barra de carregamento do arranque (partes game-*.js) */
+#boot{position:fixed;inset:0;z-index:200;background:#0c1712;color:#e8f2ea;
+  display:flex;align-items:center;justify-content:center;padding:24px;
+  transition:opacity .35s ease}
+#boot.done{opacity:0;pointer-events:none}
+.p150-boot-card{width:min(430px,100%);text-align:center}
+.p150-boot-title{font-size:1.45rem;font-weight:800;margin:0 0 .5rem}
+#boot-msg{color:#b9d2c0;margin:0 0 1rem;font-size:1rem}
+.p150-boot-track{height:16px;border-radius:999px;background:#22392c;
+  border:1px solid #3e6b4f;overflow:hidden}
+#boot-bar{height:100%;width:4%;border-radius:999px;
+  background:linear-gradient(90deg,#2e9e6b,#35d07f);
+  transition:width .18s linear}
+#boot-pct{font-size:1.5rem;font-weight:800;margin:.7rem 0 0}
+@media (prefers-reduced-motion:reduce){
+  #boot,#boot-bar{transition:none}}
 </style>
 </head>
 <body>
 <div id="app"></div>
-<div id="boot" style="max-width:34rem;margin:18vh auto 0;padding:1.2rem;text-align:center">
-<p style="font-size:1.35rem;font-weight:800;margin:0 0 .4rem">Rumo ao Estrelato</p>
-<p id="boot-msg" style="color:var(--muted);margin:0">A carregar o jogo…</p>
+<div id="boot" role="status" aria-label="A carregar o jogo">
+<div class="p150-boot-card">
+<p class="p150-boot-title">⭐ Rumo ao Estrelato</p>
+<p id="boot-msg">A carregar o jogo…</p>
+<div class="p150-boot-track"><div id="boot-bar"></div></div>
+<p id="boot-pct">4%</p>
 </div>
-<noscript><p style="text-align:center;padding:1rem">Este jogo precisa de JavaScript ativo.</p></noscript>
-<script defer src="game-01.js"></script>
-<script defer src="game-02.js"></script>
-<script defer src="game-03.js"></script>
-<script defer src="game-04.js"></script>
-<script defer src="game-05.js"></script>
-<script defer src="game-06.js"></script>
-<script defer src="game-07.js"></script>
-<script defer src="game-08.js"></script>
-<script defer src="game-09.js"></script>
-<script defer src="game-10.js"></script>
-<script defer src="game-11.js"></script>
-<script defer src="game-12.js"></script>
-<script defer src="game-13.js"></script>
-<script defer src="game-14.js"></script>
-<script defer src="game-15.js"></script>
-<script defer src="game-16.js"></script>
-<script defer src="game-17.js"></script>
-<script defer src="game-18.js"></script>
-<script defer src="game-19.js"></script>
-<script defer src="game-20.js"></script>
-<script defer src="game-21.js"></script>
-<script defer src="game-22.js"></script>
-<script defer src="game-23.js"></script>
-<script defer src="game-24.js"></script>
-<script defer src="game-25.js"></script>
-<script defer src="game-26.js"></script>
-<script defer src="game-27.js"></script>
-<script defer src="game-28.js"></script>
-<script defer src="game-29.js"></script>
-<script defer src="game-30.js"></script>
+</div>
 <script>
-/* Arranque (versão 2026-12-29-31f17078302e-r54): junta as partes game-01..30.js e executa o
+/* Fase 150: barra do arranque no Pages. Cada parte game-*.js
+   carregada faz a barra progredir (5–95%, nunca recua); 100% só
+   quando o primeiro menu já está desenhado (__rumoBootDone). */
+(function(){
+  var pct=4,doneParts=0,finished=false;
+  function paint(){
+    var bar=document.getElementById("boot-bar");
+    var txt=document.getElementById("boot-pct");
+    if(bar)bar.style.width=pct+"%";
+    if(txt)txt.textContent=Math.floor(pct)+"%";}
+  window.__rumoBootSet=function(p){
+    if(finished)return;
+    p=Math.max(0,Math.min(100,+p||0));
+    if(p>pct){pct=p;paint();}};
+  window.__rumoPart=function(){
+    if(finished)return;
+    doneParts++;
+    var total=document.querySelectorAll(
+      'script[src^="game-"]').length||doneParts;
+    window.__rumoBootSet(5+90*doneParts/total);
+    var msg=document.getElementById("boot-msg");
+    if(msg)msg.textContent="A carregar o jogo… ("+
+      doneParts+" de "+total+")";};
+  window.__rumoBootDone=function(){
+    if(finished)return;finished=true;pct=100;paint();
+    var msg=document.getElementById("boot-msg");
+    if(msg)msg.textContent="Pronto!";
+    var boot=document.getElementById("boot");
+    if(boot){boot.classList.add("done");
+      setTimeout(function(){if(boot.parentNode)boot.remove();},420);}};
+  paint();
+})();
+</script>
+<noscript><p style="text-align:center;padding:1rem">Este jogo precisa de JavaScript ativo.</p></noscript>
+<script defer src="game-01.js" onload="window.__rumoPart&&window.__rumoPart()"></script>
+<script defer src="game-02.js" onload="window.__rumoPart&&window.__rumoPart()"></script>
+<script defer src="game-03.js" onload="window.__rumoPart&&window.__rumoPart()"></script>
+<script defer src="game-04.js" onload="window.__rumoPart&&window.__rumoPart()"></script>
+<script defer src="game-05.js" onload="window.__rumoPart&&window.__rumoPart()"></script>
+<script defer src="game-06.js" onload="window.__rumoPart&&window.__rumoPart()"></script>
+<script defer src="game-07.js" onload="window.__rumoPart&&window.__rumoPart()"></script>
+<script defer src="game-08.js" onload="window.__rumoPart&&window.__rumoPart()"></script>
+<script defer src="game-09.js" onload="window.__rumoPart&&window.__rumoPart()"></script>
+<script defer src="game-10.js" onload="window.__rumoPart&&window.__rumoPart()"></script>
+<script defer src="game-11.js" onload="window.__rumoPart&&window.__rumoPart()"></script>
+<script defer src="game-12.js" onload="window.__rumoPart&&window.__rumoPart()"></script>
+<script defer src="game-13.js" onload="window.__rumoPart&&window.__rumoPart()"></script>
+<script defer src="game-14.js" onload="window.__rumoPart&&window.__rumoPart()"></script>
+<script defer src="game-15.js" onload="window.__rumoPart&&window.__rumoPart()"></script>
+<script defer src="game-16.js" onload="window.__rumoPart&&window.__rumoPart()"></script>
+<script defer src="game-17.js" onload="window.__rumoPart&&window.__rumoPart()"></script>
+<script defer src="game-18.js" onload="window.__rumoPart&&window.__rumoPart()"></script>
+<script defer src="game-19.js" onload="window.__rumoPart&&window.__rumoPart()"></script>
+<script defer src="game-20.js" onload="window.__rumoPart&&window.__rumoPart()"></script>
+<script defer src="game-21.js" onload="window.__rumoPart&&window.__rumoPart()"></script>
+<script defer src="game-22.js" onload="window.__rumoPart&&window.__rumoPart()"></script>
+<script defer src="game-23.js" onload="window.__rumoPart&&window.__rumoPart()"></script>
+<script defer src="game-24.js" onload="window.__rumoPart&&window.__rumoPart()"></script>
+<script defer src="game-25.js" onload="window.__rumoPart&&window.__rumoPart()"></script>
+<script defer src="game-26.js" onload="window.__rumoPart&&window.__rumoPart()"></script>
+<script defer src="game-27.js" onload="window.__rumoPart&&window.__rumoPart()"></script>
+<script defer src="game-28.js" onload="window.__rumoPart&&window.__rumoPart()"></script>
+<script defer src="game-29.js" onload="window.__rumoPart&&window.__rumoPart()"></script>
+<script defer src="game-30.js" onload="window.__rumoPart&&window.__rumoPart()"></script>
+<script>
+/* Arranque (versão 2026-12-29-825495b80725-r55): junta as partes game-01..30.js e executa o
    código do jogo como um só script, tal como no ficheiro único original.
    Saves/carreira: mesmas chaves localStorage de sempre. */
-window.__RUMO_VERSION__ = "2026-12-29-31f17078302e-r54";
+window.__RUMO_VERSION__ = "2026-12-29-825495b80725-r55";
 document.addEventListener("DOMContentLoaded", function () {
   var boot = document.getElementById("boot");
   var code = window.__RUMO_GAME__;
@@ -1477,10 +1532,28 @@ document.addEventListener("DOMContentLoaded", function () {
     return;
   }
   window.__RUMO_GAME__ = null;
-  if (boot) boot.remove();
-  var sc = document.createElement("script");
-  sc.textContent = code;
-  document.body.appendChild(sc);
+  if (window.__rumoBootSet) window.__rumoBootSet(97);
+  var msg2 = document.getElementById("boot-msg");
+  if (msg2) msg2.textContent = "A abrir o menu…";
+  /* dois fotogramas para a barra pintar os 97% antes de executar */
+  requestAnimationFrame(function () {
+    requestAnimationFrame(function () {
+      try {
+        var sc = document.createElement("script");
+        sc.textContent = code;
+        document.body.appendChild(sc);
+        /* o jogo chama __rumoBootDone após o primeiro menu;
+           rede de segurança se não chamar */
+        setTimeout(function () {
+          if (window.__rumoBootDone) window.__rumoBootDone();
+        }, 600);
+      } catch (e) {
+        if (msg2) msg2.innerHTML =
+          "Não foi possível abrir o jogo. " +
+          '<a href="" onclick="location.reload();return false">Tentar outra vez</a>';
+      }
+    });
+  });
 });
 </script>
 
